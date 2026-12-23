@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>EQXMedia.TxFileSystem</id>
+    <version>4.0.0</version>
+    <authors>Jarno Kamminga</authors>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+    <license type="file">LICENSE</license>
+    <icon>eqxmedia-logo.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://txfilesystem.io/</projectUrl>
+    <description>TxFileSystem is a transactional file system wrapper using the .NET file system abstraction from System.IO.Abstractions.
+
+Use this filesystem wrapper in combination with System.Transactions.TransactionScope to perform transactional operations on:
+● Files,
+● Directories,
+● FileStreams.
+
+All other parts of the interfaces in System.IO.Abstractions are simply proxied to the true file system being wrapped.</description>
+    <releaseNotes>Version 4.0.0
+-------------
+
+● Added support for .NET 8.0, .NET 9.0, .NET 10.0, and .NET 11.0.
+● Added transactional CreateSymbolicLink operations for TxDirectory and TxFile (.NET 6.0+).
+● Supports System.IO.Abstractions 23.1.1 (netstandard2.0, netstandard2.1, .NET 8.0–11.0) and 19.2.91 (.NET Framework 4.6.1, .NET 5.0).
+● Migrated solution to the .slnx format and moved NuGet metadata to .nuspec / .Symbols.nuspec manifests.
+● Supports multiple framework versions:
+  ○ .NET Standard 2.0,
+  ○ .NET Standard 2.1,
+  ○ .NET 5.0,
+  ○ .NET 8.0,
+  ○ .NET 9.0,
+  ○ .NET 10.0,
+  ○ .NET 11.0,
+  ○ .NET Framework 4.6.1.</releaseNotes>
+    <copyright>© EQX Media B.V. All rights reserved.</copyright>
+    <tags>TransactionScope File Directory FileStream Transaction NET dotnet IO</tags>
+    <repository type="git" url="https://github.com/eqxmedianl/EQXMedia.TxFileSystem.git" />
+    <dependencies>
+      <group targetFramework="net461">
+        <dependency id="System.IO.Abstractions" version="19.2.91" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="netstandard2.0">
+        <dependency id="System.IO.Abstractions" version="23.1.1" exclude="Build,Analyzers" />
+        <dependency id="System.Memory" version="4.5.4" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="netstandard2.1">
+        <dependency id="System.IO.Abstractions" version="23.1.1" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net5.0">
+        <dependency id="System.IO.Abstractions" version="19.2.91" exclude="Build,Analyzers" />
+        <dependency id="System.IO.FileSystem" version="4.3.0" exclude="Build,Analyzers" />
+        <dependency id="System.IO.FileSystem.AccessControl" version="5.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="System.IO.Abstractions" version="23.1.1" exclude="Build,Analyzers" />
+        <dependency id="System.IO.FileSystem.AccessControl" version="5.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="System.IO.Abstractions" version="23.1.1" exclude="Build,Analyzers" />
+        <dependency id="System.IO.FileSystem.AccessControl" version="5.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net10.0">
+        <dependency id="System.IO.Abstractions" version="23.1.1" exclude="Build,Analyzers" />
+        <dependency id="System.IO.FileSystem.AccessControl" version="5.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net11.0">
+        <dependency id="System.IO.Abstractions" version="23.1.1" exclude="Build,Analyzers" />
+        <dependency id="System.IO.FileSystem.AccessControl" version="5.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="System" targetFramework="net461" />
+      <frameworkAssembly assemblyName="System.Transactions" targetFramework="net461" />
+    </frameworkAssemblies>
+  </metadata>
+  <files>
+    <file src="..\..\eqxmedia-logo.png" target="" />
+    <file src="..\..\LICENSE" target="LICENSE" />
+    <file src="..\..\README.md" target="" />
+    <file src="bin\Release\netstandard2.0\EQXMedia.TxFileSystem.dll" target="lib\netstandard2.0" />
+    <file src="bin\Release\netstandard2.0\EQXMedia.TxFileSystem.xml" target="lib\netstandard2.0" />
+    <file src="bin\Release\netstandard2.1\EQXMedia.TxFileSystem.dll" target="lib\netstandard2.1" />
+    <file src="bin\Release\netstandard2.1\EQXMedia.TxFileSystem.xml" target="lib\netstandard2.1" />
+    <file src="bin\Release\net5.0\EQXMedia.TxFileSystem.dll" target="lib\net5.0" />
+    <file src="bin\Release\net5.0\EQXMedia.TxFileSystem.xml" target="lib\net5.0" />
+    <file src="bin\Release\net8.0\EQXMedia.TxFileSystem.dll" target="lib\net8.0" />
+    <file src="bin\Release\net8.0\EQXMedia.TxFileSystem.xml" target="lib\net8.0" />
+    <file src="bin\Release\net9.0\EQXMedia.TxFileSystem.dll" target="lib\net9.0" />
+    <file src="bin\Release\net9.0\EQXMedia.TxFileSystem.xml" target="lib\net9.0" />
+    <file src="bin\Release\net10.0\EQXMedia.TxFileSystem.dll" target="lib\net10.0" />
+    <file src="bin\Release\net10.0\EQXMedia.TxFileSystem.xml" target="lib\net10.0" />
+    <file src="bin\Release\net11.0\EQXMedia.TxFileSystem.dll" target="lib\net11.0" />
+    <file src="bin\Release\net11.0\EQXMedia.TxFileSystem.xml" target="lib\net11.0" />
+    <file src="bin\Release\net461\EQXMedia.TxFileSystem.dll" target="lib\net461" />
+    <file src="bin\Release\net461\EQXMedia.TxFileSystem.xml" target="lib\net461" />
+  </files>
+</package>

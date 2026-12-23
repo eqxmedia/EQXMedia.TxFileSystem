@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <PropertyGroup>
     <FrameworkName>.NET Standard 2.0</FrameworkName>
@@ -51,9 +51,9 @@
     <MaximumGroupParts>2</MaximumGroupParts>
     <Preliminary>False</Preliminary>
     <SdkLinkTarget>Blank</SdkLinkTarget>
-    <SourceCodeBasePath>..\..\TxFileSystem\</SourceCodeBasePath>
+    <SourceCodeBasePath>..\..\src\TxFileSystem\</SourceCodeBasePath>
     <WarnOnMissingSourceContext>False</WarnOnMissingSourceContext>
-    <CopyrightHref>https://raw.githubusercontent.com/eqxmedianl/EQXMedia.TxFileSystem/main/License.md</CopyrightHref>
+    <CopyrightHref>https://raw.githubusercontent.com/eqxmedianl/EQXMedia.TxFileSystem/main/LICENSE</CopyrightHref>
     <CopyrightText>Copyright %28c%29 2021, EQX Media B.V. - All rights reserved.</CopyrightText>
     <FeedbackEMailAddress>txfilesystem%40eqx-media.nl</FeedbackEMailAddress>
     <FeedbackEMailLinkText>the TxFileSystem Development Team</FeedbackEMailLinkText>
@@ -62,6 +62,10 @@
         <configuration>
           <currentProject label=".NET Standard" version="2.0" ripOldApis="False" />
           <versions>
+            <version label=".NET" version="11.0" helpFileProject="..\net11.0\net11.0.shfbproj" />
+            <version label=".NET" version="10.0" helpFileProject="..\net10.0\net10.0.shfbproj" />
+            <version label=".NET" version="9.0" helpFileProject="..\net9.0\net9.0.shfbproj" />
+            <version label=".NET" version="8.0" helpFileProject="..\net8.0\net8.0.shfbproj" />
             <version label=".NET Standard" version="2.1" helpFileProject="..\netstandard2.1\netstandard2.1.shfbproj" />
             <version label=".NET" version="5.0" helpFileProject="..\net5.0\net5.0.shfbproj" />
             <version label=".NET Framework" version="4.6.1" helpFileProject="..\net461\net461.shfbproj" />
@@ -79,7 +83,7 @@
       <Argument Key="maxVersionParts" Value="" />
       <Argument Key="defaultLanguage" Value="cs" />
       <Argument Key="includeEnumValues" Value="true" />
-      <Argument Key="baseSourceCodeUrl" Value="https://github.com/eqxmedianl/EQXMedia.TxFileSystem/blob/main/TxFileSystem/" />
+      <Argument Key="baseSourceCodeUrl" Value="https://github.com/eqxmedianl/EQXMedia.TxFileSystem/blob/main/src/TxFileSystem/" />
       <Argument Key="requestExampleUrl" Value="" />
     </TransformComponentArguments>
     <VisibleItems>InheritedMembers, InheritedFrameworkMembers, Protected, SealedProtected, ProtectedInternalAsProtected, NonBrowsable</VisibleItems>
@@ -101,8 +105,8 @@
     <HeaderText>Version %24%28FrameworkName%29</HeaderText>
     <FooterText>&amp;lt%3bp&amp;gt%3bTxFileSystem is an OpenSource .NET Library designed and implemented by &amp;lt%3ba href=&amp;quot%3bhttps://www.linkedin.com/in/jarnokamminga/&amp;quot%3b target=&amp;quot%3b_blank&amp;quot%3b&amp;gt%3bJarno Kamminga&amp;lt%3b/a&amp;gt%3b.&amp;lt%3b/p&amp;gt%3b</FooterText>
     <DocumentationSources>
-      <DocumentationSource sourceFile="..\..\TxFileSystem\bin\Documentation\netstandard2.0\EQXMedia.TxFileSystem.dll" xmlns="" />
-      <DocumentationSource sourceFile="..\..\TxFileSystem\bin\Documentation\netstandard2.0\EQXMedia.TxFileSystem.xml" xmlns="" />
+      <DocumentationSource sourceFile="..\..\src\TxFileSystem\bin\Documentation\netstandard2.0\EQXMedia.TxFileSystem.dll" xmlns="" />
+      <DocumentationSource sourceFile="..\..\src\TxFileSystem\bin\Documentation\netstandard2.0\EQXMedia.TxFileSystem.xml" xmlns="" />
     </DocumentationSources>
   </PropertyGroup>
   <!-- There are no properties for these groups.  AnyCPU needs to appear in order for Visual Studio to perform
@@ -146,7 +150,7 @@
     <PackageReference Include="EWSoftware.SHFB.NETFramework" Version="4.8.0" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\TxFileSystem\TxFileSystem.csproj">
+    <ProjectReference Include="..\..\src\TxFileSystem\TxFileSystem.csproj">
       <Name>TxFileSystem</Name>
       <Project>{998daf5a-a5b9-4a8e-a29d-43910b0c52e0}</Project>
       <Private>True</Private>

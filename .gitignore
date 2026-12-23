@@ -1,16 +1,104 @@
-﻿/packages
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+/x64/
+/x86/
+/[Ww][Ii][Nn]32/
+/[Aa][Rr][Mm]/
+/[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+artifacts/
 
-/.sonarqube
-/.vs
+# NuGet packages & restore artifacts
+/packages/
+*.nupkg
+*.snupkg
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.fragment.lock.json
+project.assets.json
+.nuget/
 
-bin/
-obj/
+# Test results & code coverage
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
 
+# Documentation & Sandcastle Help File Builder outputs
 GeneratedFiles/
 Help/
-/TxFileSystem/EQXMedia.TxFileSystem.xml
-
 /Documentation/Generated/
+/src/TxFileSystem/EQXMedia.TxFileSystem.xml
+*.chm
+LastBuild.log
 
-Debug/
-Release/
+# Visual Studio & .NET user-specific files
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.slnx.user
+*.rsuser
+*.userprefs
+*.cache
+*.dbmdl
+*.dbproj.schemaview
+*.jfm
+*.pfx
+*.publishsettings
+*.CodeAnalysisLog.xml
+*.lastcodeanalysissucceeded
+
+# JetBrains Rider / ReSharper
+.idea/
+*.iml
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Code analysis & profiling
+.sonarqube/
+BenchmarkDotNet.Artifacts/
+*.psess
+*.vsp
+*.vspx
+*.sap
+
+# Local environment & secrets
+.env
+.env.*
+!.env.example
+*.secrets.json
+appsettings.Local.json
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
