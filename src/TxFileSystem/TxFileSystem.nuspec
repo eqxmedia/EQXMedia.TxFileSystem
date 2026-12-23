@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>EQXMedia.TxFileSystem</id>
-    <version>4.0.1</version>
+    <version>4.0.2</version>
     <authors>Jarno Kamminga</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <license type="file">LICENSE</license>
@@ -17,14 +17,12 @@ Use this filesystem wrapper in combination with System.Transactions.TransactionS
 ● FileStreams.
 
 All other parts of the interfaces in System.IO.Abstractions are simply proxied to the true file system being wrapped.</description>
-    <releaseNotes>Version 4.0.1
+    <releaseNotes>Version 4.0.2
 -------------
 
-● Resolved all SonarQube Cloud maintainability and Roslyn analyzer issues across the library and test suite.
-● Expanded unit test coverage across modern .NET 8.0 through 11.0 APIs (>92% line coverage).
-● Fixed a Win32 SafeFileHandle double-close race in unit tests and removed non-.pdb files from the symbols package (.snupkg).</releaseNotes>
+● Expanded NuGet package tags in TxFileSystem.nuspec and TxFileSystem.Symbols.nuspec for improved search discoverability on NuGet.org.</releaseNotes>
     <copyright>© EQX Media B.V. All rights reserved.</copyright>
-    <tags>TransactionScope File Directory FileStream Transaction NET dotnet IO</tags>
+    <tags>transactional filesystem file-system TransactionScope transaction rollback atomic acid journaling System.IO.Abstractions IFileSystem System.Transactions System.IO File Directory FileStream cross-platform testable mock dotnet csharp</tags>
     <repository type="git" url="https://github.com/eqxmedianl/EQXMedia.TxFileSystem.git" />
     <dependencies>
       <group targetFramework="net461">
