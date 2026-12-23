@@ -1,0 +1,66 @@
+<Solution>
+  <Configurations>
+    <BuildType Name="Debug" />
+    <BuildType Name="Documentation" />
+    <BuildType Name="Release" />
+  </Configurations>
+  <Folder Name="/Documentation/">
+    <Project Path="Documentation/net461/net461.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <BuildDependency Project="src/TxFileSystem/TxFileSystem.csproj" />
+      <Build Project="false" />
+    </Project>
+    <Project Path="Documentation/net5.0/net5.0.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="Documentation/net8.0/net8.0.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <BuildDependency Project="src/TxFileSystem/TxFileSystem.csproj" />
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="Documentation/net9.0/net9.0.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <BuildDependency Project="src/TxFileSystem/TxFileSystem.csproj" />
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="Documentation/net10.0/net10.0.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <BuildDependency Project="src/TxFileSystem/TxFileSystem.csproj" />
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="Documentation/net11.0/net11.0.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <BuildDependency Project="src/TxFileSystem/TxFileSystem.csproj" />
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+    <Project Path="Documentation/netstandard2.0/netstandard2.0.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <BuildDependency Project="src/TxFileSystem/TxFileSystem.csproj" />
+      <Build Project="false" />
+    </Project>
+    <Project Path="Documentation/netstandard2.1/netstandard2.1.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4">
+      <Build Solution="Debug|*" Project="false" />
+      <Build Solution="Release|*" Project="false" />
+    </Project>
+  </Folder>
+  <Folder Name="/Documentation/Examples/">
+    <File Path="Documentation/Examples/TxFileSystem_Examples.cs" />
+  </Folder>
+  <Folder Name="/Documentation/XmlDoc/">
+    <File Path="Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" />
+  </Folder>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".github/workflows/dotnet.yml" />
+    <File Path=".gitignore" />
+    <File Path="AGENTS.md" />
+    <File Path="CHANGELOG.md" />
+    <File Path="eqxmedia-logo.png" />
+    <File Path="LICENSE" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="tests/TxFileSystem.Tests/TxFileSystem.Tests.csproj">
+    <Build Solution="Documentation|*" Project="false" />
+    <Build Solution="Release|*" Project="false" />
+  </Project>
+  <Project Path="src/TxFileSystem/TxFileSystem.csproj" />
+</Solution>

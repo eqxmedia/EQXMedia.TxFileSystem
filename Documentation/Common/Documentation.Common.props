@@ -31,9 +31,9 @@ Copyright (C) EQX Media B.V. All rights reserved.
     <MaximumGroupParts>2</MaximumGroupParts>
     <Preliminary>False</Preliminary>
     <SdkLinkTarget>Blank</SdkLinkTarget>
-    <SourceCodeBasePath>..\TxFileSystem\</SourceCodeBasePath>
+    <SourceCodeBasePath>..\..\src\TxFileSystem\</SourceCodeBasePath>
     <WarnOnMissingSourceContext>False</WarnOnMissingSourceContext>
-    <CopyrightHref>https://raw.githubusercontent.com/eqxmedianl/EQXMedia.TxFileSystem/main/License.md</CopyrightHref>
+    <CopyrightHref>https://raw.githubusercontent.com/eqxmedianl/EQXMedia.TxFileSystem/main/LICENSE</CopyrightHref>
     <CopyrightText>Copyright %28c%29 2021, EQX Media B.V. - All rights reserved.</CopyrightText>
     <FeedbackEMailAddress>txfilesystem%40eqx-media.nl</FeedbackEMailAddress>
     <FeedbackEMailLinkText>the TxFileSystem Development Team</FeedbackEMailLinkText>
@@ -48,7 +48,7 @@ Copyright (C) EQX Media B.V. All rights reserved.
       <Argument Key="maxVersionParts" Value="" />
       <Argument Key="defaultLanguage" Value="cs" />
       <Argument Key="includeEnumValues" Value="true" />
-      <Argument Key="baseSourceCodeUrl" Value="https://github.com/eqxmedianl/EQXMedia.TxFileSystem/blob/main/TxFileSystem/" />
+      <Argument Key="baseSourceCodeUrl" Value="https://github.com/eqxmedianl/EQXMedia.TxFileSystem/blob/main/src/TxFileSystem/" />
       <Argument Key="requestExampleUrl" Value="" />
     </TransformComponentArguments>
     <VisibleItems>InheritedMembers, InheritedFrameworkMembers, Protected, SealedProtected, ProtectedInternalAsProtected, NonBrowsable</VisibleItems>
