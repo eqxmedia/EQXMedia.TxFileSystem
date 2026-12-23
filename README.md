@@ -424,4 +424,4 @@ dotnet test tests\TxFileSystem.Tests\TxFileSystem.Tests.csproj -f net11.0 --coll
 
 ### About the Project
 
-Designed and maintained by [Jarno Kamminga](https://www.linkedin.com/in/jarnokamminga/) for [EQX Media B.V.](https://www.eqx-media.nl) as an open-source .NET library.
+Designed and maintained by [Jarno Kamminga](https://www.linkedin.com/in/jarnokamminga/) for [EQX Media B.V.](https://www.eqxmedia.com) as an open-source .NET library.
