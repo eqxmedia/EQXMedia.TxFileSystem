@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>EQXMedia.TxFileSystem</id>
+    <version>4.0.0</version>
+    <authors>Jarno Kamminga</authors>
+    <requireLicenseAcceptance>true</requireLicenseAcceptance>
+    <license type="file">LICENSE</license>
+    <icon>eqxmedia-logo.png</icon>
+    <readme>README.md</readme>
+    <projectUrl>https://txfilesystem.io/</projectUrl>
+    <description>Symbol package for EQXMedia.TxFileSystem.</description>
+    <copyright>© EQX Media B.V. All rights reserved.</copyright>
+    <tags>TransactionScope File Directory FileStream Transaction NET dotnet IO</tags>
+    <packageTypes>
+      <packageType name="SymbolsPackage" />
+    </packageTypes>
+    <repository type="git" url="https://github.com/eqxmedianl/EQXMedia.TxFileSystem.git" />
+    <dependencies>
+      <group targetFramework="net461" />
+      <group targetFramework="netstandard2.0" />
+      <group targetFramework="netstandard2.1" />
+      <group targetFramework="net5.0" />
+      <group targetFramework="net8.0" />
+      <group targetFramework="net9.0" />
+      <group targetFramework="net10.0" />
+      <group targetFramework="net11.0" />
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="..\..\eqxmedia-logo.png" target="" />
+    <file src="..\..\LICENSE" target="LICENSE" />
+    <file src="..\..\README.md" target="" />
+    <file src="bin\Release\netstandard2.0\EQXMedia.TxFileSystem.pdb" target="lib\netstandard2.0" />
+    <file src="bin\Release\netstandard2.1\EQXMedia.TxFileSystem.pdb" target="lib\netstandard2.1" />
+    <file src="bin\Release\net5.0\EQXMedia.TxFileSystem.pdb" target="lib\net5.0" />
+    <file src="bin\Release\net8.0\EQXMedia.TxFileSystem.pdb" target="lib\net8.0" />
+    <file src="bin\Release\net9.0\EQXMedia.TxFileSystem.pdb" target="lib\net9.0" />
+    <file src="bin\Release\net10.0\EQXMedia.TxFileSystem.pdb" target="lib\net10.0" />
+    <file src="bin\Release\net11.0\EQXMedia.TxFileSystem.pdb" target="lib\net11.0" />
+    <file src="bin\Release\net461\EQXMedia.TxFileSystem.pdb" target="lib\net461" />
+  </files>
+</package>
