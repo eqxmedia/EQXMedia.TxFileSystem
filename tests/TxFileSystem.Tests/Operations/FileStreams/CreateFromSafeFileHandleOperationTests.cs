@@ -17,7 +17,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
 {
     public sealed class CreateFromSafeFileHandleOperationTests
     {
-        [Fact]
+        [WindowsOnlyFact]
         public void CreateFromSafeFileHandleOperation_ContentsChanged()
         {
             var fileSystem = new FileSystem();
@@ -58,7 +58,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             txFileSystem.File.Delete(fileName);
         }
 
-        [Fact]
+        [WindowsOnlyFact]
         public void CreateFromSafeFileHandleOperation_ExceptionThrown_ContentsUnchanged()
         {
             var fileSystem = new FileSystem();
@@ -101,7 +101,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             txFileSystem.File.Delete(fileName);
         }
 
-        [Fact]
+        [WindowsOnlyFact]
         public void CreateFromSafeFileHandleOperation_DoesntOwnHandle_ContentsChanged()
         {
             var fileSystem = new FileSystem();
@@ -142,7 +142,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             txFileSystem.File.Delete(fileName);
         }
 
-        [Fact]
+        [WindowsOnlyFact]
         public void CreateFromSafeFileHandleOperation_DoesntOwnHandle_ExceptionThrown_ContentsUnchanged()
         {
             var fileSystem = new FileSystem();
@@ -185,7 +185,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             txFileSystem.File.Delete(fileName);
         }
 
-        [Fact, FsFact]
+        [WindowsOnlyFact, FsFact]
         public void CreateFromSafeFileHandleOperation_DoesntOwnHandle_CalledOnce()
         {
             var attr = (FsFactAttribute)Attribute.GetCustomAttribute(MethodBase.GetCurrentMethod(),
@@ -218,7 +218,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             new TxFileSystem().File.Delete(fileName);
         }
 
-        [Fact, FsFact]
+        [WindowsOnlyFact, FsFact]
         public void CreateFromSafeFileHandleOperation_BufferSize_CalledOnce()
         {
             var attr = (FsFactAttribute)Attribute.GetCustomAttribute(MethodBase.GetCurrentMethod(),
@@ -252,7 +252,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             new TxFileSystem().File.Delete(fileName);
         }
 
-        [Fact, FsFact]
+        [WindowsOnlyFact, FsFact]
         public void CreateFromSafeFileHandleOperation_BufferSizeAndIsAsync_CalledOnce()
         {
             var attr = (FsFactAttribute)Attribute.GetCustomAttribute(MethodBase.GetCurrentMethod(),
