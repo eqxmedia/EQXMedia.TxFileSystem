@@ -12,6 +12,7 @@ namespace EQXMedia.TxFileSystem.Tests.NativeMethods.Win32
     [SuppressUnmanagedCodeSecurity()]
     internal static class NativeMethods
     {
+#pragma warning disable SYSLIB1054
         [DllImport("kernel32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
         internal static extern IntPtr CreateFile(
             string lpFileName,
@@ -36,6 +37,7 @@ namespace EQXMedia.TxFileSystem.Tests.NativeMethods.Win32
             [In, Out] StringBuilder path,
             int bufLen,
             int flags);
+#pragma warning restore SYSLIB1054
 
         internal static string GetFinalPathNameByHandle(IntPtr handle)
         {

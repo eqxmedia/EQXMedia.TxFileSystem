@@ -414,6 +414,7 @@ namespace EQXMedia.TxFileSystem.Tests
 
             var tempFileName = "723198fho";
 
+#pragma warning disable CS0618
             fileSystemMock.Setup(f => f.Path.GetTempFileName())
                 .Returns(tempFileName);
 
@@ -422,6 +423,7 @@ namespace EQXMedia.TxFileSystem.Tests
             var tempFileNameReturned = txFileSystem.Path.GetTempFileName();
 
             fileSystemMock.Verify(f => f.Path.GetTempFileName(), Times.Once);
+#pragma warning restore CS0618
 
             Assert.Equal(tempFileName, tempFileNameReturned);
         }
@@ -593,8 +595,8 @@ namespace EQXMedia.TxFileSystem.Tests
             var path1 = new ReadOnlySpan<char>("/tmp/".ToCharArray());
             var path2 = new ReadOnlySpan<char>("subdir/".ToCharArray());
 
-            var destinationOne = new Span<char>(new char[] { });
-            var destinationTwo = new Span<char>(new char[] { });
+            var destinationOne = new Span<char>(Array.Empty<char>());
+            var destinationTwo = new Span<char>(Array.Empty<char>());
 
             mockFileSystem.Path.TryJoin(path1, path2, destinationOne, out int charsWrittenOne);
             txFileSystem.Path.TryJoin(path1, path2, destinationTwo, out int charsWrittenTwo);
@@ -613,8 +615,8 @@ namespace EQXMedia.TxFileSystem.Tests
             var path2 = new ReadOnlySpan<char>("subdir/".ToCharArray());
             var path3 = new ReadOnlySpan<char>("subdirchild".ToCharArray());
 
-            var destinationOne = new Span<char>(new char[] { });
-            var destinationTwo = new Span<char>(new char[] { });
+            var destinationOne = new Span<char>(Array.Empty<char>());
+            var destinationTwo = new Span<char>(Array.Empty<char>());
 
             mockFileSystem.Path.TryJoin(path1, path2, path3, destinationOne, out int charsWrittenOne);
             txFileSystem.Path.TryJoin(path1, path2, path3, destinationTwo, out int charsWrittenTwo);

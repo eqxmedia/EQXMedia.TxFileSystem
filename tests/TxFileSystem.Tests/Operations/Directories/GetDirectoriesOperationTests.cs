@@ -1,6 +1,5 @@
 using System.IO;
 using System.IO.Abstractions.TestingHelpers;
-using System.Linq;
 using Xunit;
 
 namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
@@ -29,7 +28,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
             var directories = txFileSystem.Directory.GetDirectories("/var/dirsdir");
 
             Assert.NotEmpty(directories);
-            Assert.True(directories.Count() == 3);
+            Assert.True(directories.Length == 3);
         }
 
         [Fact]
@@ -55,7 +54,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
                 "*_2");
 
             Assert.NotEmpty(directories);
-            Assert.True(directories.Count() == 1);
+            Assert.True(directories.Length == 1);
         }
 
         [Fact]
@@ -81,7 +80,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
                 "*", System.IO.SearchOption.AllDirectories);
 
             Assert.NotEmpty(directories);
-            Assert.True(directories.Count() == 21);
+            Assert.True(directories.Length == 21);
         }
 
         [Fact]
@@ -107,7 +106,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
                 "*", System.IO.SearchOption.TopDirectoryOnly);
 
             Assert.NotEmpty(directories);
-            Assert.True(directories.Count() == 3);
+            Assert.True(directories.Length == 3);
         }
 
 #if ENUMERATING_IO
@@ -137,7 +136,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
                 });
 
             Assert.NotEmpty(directories);
-            Assert.True(directories.Count() == 21);
+            Assert.True(directories.Length == 21);
         }
 #endif
     }

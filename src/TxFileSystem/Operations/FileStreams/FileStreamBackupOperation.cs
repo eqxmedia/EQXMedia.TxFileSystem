@@ -142,57 +142,74 @@ namespace EQXMedia.TxFileSystem.Operations.Files
         {
             if (_existedBefore && _backupPath != null && _fileStream.TxFileSystem.FileSystem.File.Exists(_backupPath))
             {
-                var originalData = _fileStream.TxFileSystem.FileSystem.File.ReadAllBytes(_backupPath);
-
-                var restoredViaStream = false;
-                if (_stream != null)
-                {
-                    try
-                    {
-                        if (_stream.CanSeek && _stream.CanWrite)
-                        {
-                            _stream.Seek(0, SeekOrigin.Begin);
-                            _stream.SetLength(originalData.Length);
-                            _stream.Write(originalData, 0, originalData.Length);
-                            _stream.Flush();
-                            restoredViaStream = true;
-                        }
-                    }
-                    catch (ObjectDisposedException)
-                    {
-                        restoredViaStream = false;
-                    }
-                }
-
-                if (!restoredViaStream && _path != null)
-                {
-                    FileMetadataSnapshot.ClearRestrictiveAttributes(_fileStream.TxFileSystem.FileSystem, _path);
-                    _fileStream.TxFileSystem.FileSystem.File.Copy(_backupPath, _path, overwrite: true);
-                }
-
-                if (_path != null)
-                {
-                    _metadataSnapshot?.Apply(_fileStream.TxFileSystem.FileSystem, _path);
-                }
+                RestoreExistingFile();
             }
             else if (!_existedBefore && _path != null && _fileStream.TxFileSystem.FileSystem.File.Exists(_path))
             {
-                if (_stream != null)
-                {
-                    try
-                    {
-                        _stream.Dispose();
-                    }
-                    catch (ObjectDisposedException)
-                    {
-                    }
-                }
-
-                FileMetadataSnapshot.ClearRestrictiveAttributes(_fileStream.TxFileSystem.FileSystem, _path);
-                _fileStream.TxFileSystem.FileSystem.File.Delete(_path);
+                RemoveCreatedFile();
             }
 
             Delete();
+        }
+
+        private void RestoreExistingFile()
+        {
+            var originalData = _fileStream.TxFileSystem.FileSystem.File.ReadAllBytes(_backupPath);
+
+            if (!TryRestoreViaStream(originalData) && _path != null)
+            {
+                FileMetadataSnapshot.ClearRestrictiveAttributes(_fileStream.TxFileSystem.FileSystem, _path);
+                _fileStream.TxFileSystem.FileSystem.File.Copy(_backupPath, _path, overwrite: true);
+            }
+
+            if (_path != null)
+            {
+                _metadataSnapshot?.Apply(_fileStream.TxFileSystem.FileSystem, _path);
+            }
+        }
+
+        private bool TryRestoreViaStream(byte[] originalData)
+        {
+            if (_stream == null)
+            {
+                return false;
+            }
+
+            try
+            {
+                if (_stream.CanSeek && _stream.CanWrite)
+                {
+                    _stream.Seek(0, SeekOrigin.Begin);
+                    _stream.SetLength(originalData.Length);
+                    _stream.Write(originalData, 0, originalData.Length);
+                    _stream.Flush();
+                    return true;
+                }
+            }
+            catch (ObjectDisposedException)
+            {
+                // Stream was already disposed before rollback; fall back to file copy.
+            }
+
+            return false;
+        }
+
+        private void RemoveCreatedFile()
+        {
+            if (_stream != null)
+            {
+                try
+                {
+                    _stream.Dispose();
+                }
+                catch (ObjectDisposedException)
+                {
+                    // Stream was already disposed before rollback.
+                }
+            }
+
+            FileMetadataSnapshot.ClearRestrictiveAttributes(_fileStream.TxFileSystem.FileSystem, _path);
+            _fileStream.TxFileSystem.FileSystem.File.Delete(_path);
         }
     }
 }

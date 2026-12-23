@@ -41,12 +41,13 @@ namespace EQXMedia.TxFileSystem.Tests.Attributes
         {
             lock (MocksLock)
             {
-                if (!Mocks.ContainsKey(UnitTestMethodName))
+                if (!Mocks.TryGetValue(UnitTestMethodName, out IList<Mock> mocks))
                 {
-                    Mocks.Add(UnitTestMethodName, new List<Mock>());
+                    mocks = new List<Mock>();
+                    Mocks.Add(UnitTestMethodName, mocks);
                 }
 
-                Mocks[UnitTestMethodName].Add(mock);
+                mocks.Add(mock);
             }
         }
 

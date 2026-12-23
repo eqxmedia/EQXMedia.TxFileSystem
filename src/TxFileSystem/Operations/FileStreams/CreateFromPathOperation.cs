@@ -78,10 +78,12 @@ namespace EQXMedia.TxFileSystem.Operations.FileStreams
                 {
                     fileSystemStream = _fileStream.TxFileSystem.FileSystem.FileStream.New(_path, _fileStreamOptions);
                 }
-                else
-#endif
+                else if (_fileAccess.HasValue && _fileShare.HasValue && _bufferSize.HasValue &&
+                    !_fileOptions.HasValue && _useAsync.HasValue)
+#else
                 if (_fileAccess.HasValue && _fileShare.HasValue && _bufferSize.HasValue &&
                     !_fileOptions.HasValue && _useAsync.HasValue)
+#endif
                 {
                     fileSystemStream = _fileStream.TxFileSystem.FileSystem.FileStream.New(_path, _fileMode,
                         _fileAccess.Value, _fileShare.Value, _bufferSize.Value, _useAsync.Value);

@@ -1,5 +1,4 @@
 using System.IO.Abstractions.TestingHelpers;
-using System.Linq;
 using Xunit;
 
 namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
@@ -27,7 +26,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
             var entries = txFileSystem.Directory.GetFileSystemEntries("/var/filesysentriesdir");
 
             Assert.NotEmpty(entries);
-            Assert.True(entries.Count() == 6);
+            Assert.True(entries.Length == 6);
         }
 
         [Fact]
@@ -52,7 +51,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
                 "*.txt");
 
             Assert.NotEmpty(entries);
-            Assert.True(entries.Count() == 3);
+            Assert.True(entries.Length == 3);
         }
     }
 }
