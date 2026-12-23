@@ -1,7 +1,8 @@
+using System;
 using System.IO;
 using System.IO.Abstractions;
-using global::EQXMedia.TxFileSystem.Abstractions;
 using System.Security.AccessControl;
+using global::EQXMedia.TxFileSystem.Abstractions;
 
 namespace EQXMedia.TxFileSystem.Operations.Directories
 {
@@ -49,6 +50,12 @@ namespace EQXMedia.TxFileSystem.Operations.Directories
             IDirectoryInfo result;
             if (_directorySecurity != null)
             {
+#if NET5_0_OR_GREATER
+                if (!OperatingSystem.IsWindows())
+                {
+                    throw new PlatformNotSupportedException();
+                }
+#endif
                 var directoryInfo = _directory.TxFileSystem.FileSystem.DirectoryInfo.New(_path);
                 directoryInfo.Create(_directorySecurity);
 

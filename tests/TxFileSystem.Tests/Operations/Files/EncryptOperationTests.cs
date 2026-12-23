@@ -1,6 +1,9 @@
 using System;
 using System.IO.Abstractions;
 using System.Reflection;
+#if SUPPORTED_OS_PLATFORM
+using System.Runtime.Versioning;
+#endif
 using System.Transactions;
 using global::EQXMedia.TxFileSystem.Tests.Attributes;
 using Moq;
@@ -8,9 +11,12 @@ using Xunit;
 
 namespace EQXMedia.TxFileSystem.Tests.Operations.Files
 {
+#if SUPPORTED_OS_PLATFORM
+    [SupportedOSPlatform("windows")]
+#endif
     public sealed class EncryptOperationTests
     {
-        [Fact, FsFact]
+        [WindowsOnlyFact, FsFact]
         public void EncryptOperation_Encrypt_CalledOnce()
         {
             var attr = (FsFactAttribute)Attribute.GetCustomAttribute(MethodBase.GetCurrentMethod(),
@@ -26,7 +32,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             fileSystemMock.Verify(f => f.File.Decrypt(It.IsAny<string>()), Times.Never);
         }
 
-        [Fact, FsFact]
+        [WindowsOnlyFact, FsFact]
         public void EncryptOperation_ExceptionThrown_Decrypt_CalledOnce()
         {
             var attr = (FsFactAttribute)Attribute.GetCustomAttribute(MethodBase.GetCurrentMethod(),

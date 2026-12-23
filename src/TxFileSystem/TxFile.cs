@@ -169,6 +169,9 @@ namespace EQXMedia.TxFileSystem
 
         /// <inheritdoc cref="System.IO.File.Decrypt(string)"/>
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+#if SUPPORTED_OS_PLATFORM
+        [SupportedOSPlatform("windows")]
+#endif
         public void Decrypt(string path)
         {
             new DecryptOperation(this, path).Execute();
@@ -183,6 +186,9 @@ namespace EQXMedia.TxFileSystem
 
         /// <inheritdoc cref="System.IO.File.Encrypt(string)"/>
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+#if SUPPORTED_OS_PLATFORM
+        [SupportedOSPlatform("windows")]
+#endif
         public void Encrypt(string path)
         {
             new EncryptOperation(this, path).Execute();
