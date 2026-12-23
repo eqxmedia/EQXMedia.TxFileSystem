@@ -1,13 +1,12 @@
 using System.Text;
+#if ASYNC_IO
+using System.Threading;
+using System.Threading.Tasks;
+#endif
 using global::EQXMedia.TxFileSystem.Abstractions;
 
 namespace EQXMedia.TxFileSystem.Operations.Files
 {
-#if ASYNC_IO
-    using System.Threading;
-    using System.Threading.Tasks;
-#endif
-
     internal sealed class AppendAllTextOperation : FileOperation, IExecutingOperation
 #if ASYNC_IO
         , IAsyncOperation

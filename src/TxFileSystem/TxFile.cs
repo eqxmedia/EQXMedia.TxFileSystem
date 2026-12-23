@@ -91,6 +91,22 @@ namespace EQXMedia.TxFileSystem
             new AppendAllTextOperation(this, path, contents, encoding).Execute();
         }
 
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.AppendAllText(string, ReadOnlySpan{char})" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public void AppendAllText(string path, ReadOnlySpan<char> contents)
+        {
+            new AppendAllTextOperation(this, path, new string(contents)).Execute();
+        }
+
+        /// <inheritdoc cref="System.IO.File.AppendAllText(string, ReadOnlySpan{char}, Encoding)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public void AppendAllText(string path, ReadOnlySpan<char> contents, Encoding encoding)
+        {
+            new AppendAllTextOperation(this, path, new string(contents), encoding).Execute();
+        }
+#endif
+
 #if ASYNC_IO
         /// <inheritdoc cref="System.IO.File.AppendAllTextAsync(string, string?, CancellationToken)"/>
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
@@ -106,6 +122,24 @@ namespace EQXMedia.TxFileSystem
             CancellationToken cancellationToken = default)
         {
             return new AppendAllTextOperation(this, path, contents, encoding).ExecuteAsync(cancellationToken);
+        }
+#endif
+
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.AppendAllTextAsync(string, ReadOnlyMemory{char}, CancellationToken)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public Task AppendAllTextAsync(string path, ReadOnlyMemory<char> contents,
+            CancellationToken cancellationToken = default)
+        {
+            return new AppendAllTextOperation(this, path, contents.ToString()).ExecuteAsync(cancellationToken);
+        }
+
+        /// <inheritdoc cref="System.IO.File.AppendAllTextAsync(string, ReadOnlyMemory{char}, Encoding, CancellationToken)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public Task AppendAllTextAsync(string path, ReadOnlyMemory<char> contents, Encoding encoding,
+            CancellationToken cancellationToken = default)
+        {
+            return new AppendAllTextOperation(this, path, contents.ToString(), encoding).ExecuteAsync(cancellationToken);
         }
 #endif
 
@@ -265,12 +299,28 @@ namespace EQXMedia.TxFileSystem
             return new GetAttributesOperation(this, path).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetAttributes(SafeFileHandle)" />
+        public FileAttributes GetAttributes(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetAttributes(fileHandle);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.GetCreationTime(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="info"]/*' />
         public DateTime GetCreationTime(string path)
         {
             return new GetCreationTimeOperation(this, path).Execute();
         }
+
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetCreationTime(SafeFileHandle)" />
+        public DateTime GetCreationTime(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetCreationTime(fileHandle);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.File.GetCreationTimeUtc(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="info"]/*' />
@@ -279,12 +329,28 @@ namespace EQXMedia.TxFileSystem
             return new GetCreationTimeOperation(this, path, asUtc: true).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetCreationTimeUtc(SafeFileHandle)" />
+        public DateTime GetCreationTimeUtc(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetCreationTimeUtc(fileHandle);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.GetLastAccessTime(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="info"]/*' />
         public DateTime GetLastAccessTime(string path)
         {
             return new GetLastAccessTimeOperation(this, path).Execute();
         }
+
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetLastAccessTime(SafeFileHandle)" />
+        public DateTime GetLastAccessTime(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetLastAccessTime(fileHandle);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.File.GetLastAccessTimeUtc(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="info"]/*' />
@@ -293,6 +359,14 @@ namespace EQXMedia.TxFileSystem
             return new GetLastAccessTimeOperation(this, path, asUtc: true).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetLastAccessTimeUtc(SafeFileHandle)" />
+        public DateTime GetLastAccessTimeUtc(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetLastAccessTimeUtc(fileHandle);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.GetLastWriteTime(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="info"]/*' />
         public DateTime GetLastWriteTime(string path)
@@ -300,12 +374,28 @@ namespace EQXMedia.TxFileSystem
             return new GetLastWriteTimeOperation(this, path).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetLastWriteTime(SafeFileHandle)" />
+        public DateTime GetLastWriteTime(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetLastWriteTime(fileHandle);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.GetLastAccessTimeUtc(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="info"]/*' />
         public DateTime GetLastWriteTimeUtc(string path)
         {
             return new GetLastWriteTimeOperation(this, path, asUtc: true).Execute();
         }
+
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetLastWriteTimeUtc(SafeFileHandle)" />
+        public DateTime GetLastWriteTimeUtc(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetLastWriteTimeUtc(fileHandle);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.File.Move(string, string)"/>
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
@@ -530,12 +620,28 @@ namespace EQXMedia.TxFileSystem
             new SetAttributesOperation(this, path, fileAttributes).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetAttributes(SafeFileHandle, FileAttributes)" />
+        public void SetAttributes(SafeFileHandle fileHandle, FileAttributes fileAttributes)
+        {
+            TxFileSystem.FileSystem.File.SetAttributes(fileHandle, fileAttributes);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.SetCreationTime(string, DateTime)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
         public void SetCreationTime(string path, DateTime creationTime)
         {
             new SetCreationTimeOperation(this, path, creationTime).Execute();
         }
+
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetCreationTime(SafeFileHandle, DateTime)" />
+        public void SetCreationTime(SafeFileHandle fileHandle, DateTime creationTime)
+        {
+            TxFileSystem.FileSystem.File.SetCreationTime(fileHandle, creationTime);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.File.SetCreationTimeUtc(string, DateTime)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
@@ -544,12 +650,28 @@ namespace EQXMedia.TxFileSystem
             new SetCreationTimeOperation(this, path, creationTimeUtc, asUtc: true).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetCreationTimeUtc(SafeFileHandle, DateTime)" />
+        public void SetCreationTimeUtc(SafeFileHandle fileHandle, DateTime creationTimeUtc)
+        {
+            TxFileSystem.FileSystem.File.SetCreationTimeUtc(fileHandle, creationTimeUtc);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.SetLastAccessTime(string, DateTime)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
         public void SetLastAccessTime(string path, DateTime lastAccessTime)
         {
             new SetLastAccessTimeOperation(this, path, lastAccessTime).Execute();
         }
+
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetLastAccessTime(SafeFileHandle, DateTime)" />
+        public void SetLastAccessTime(SafeFileHandle fileHandle, DateTime lastAccessTime)
+        {
+            TxFileSystem.FileSystem.File.SetLastAccessTime(fileHandle, lastAccessTime);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.File.SetLastAccessTimeUtc(string, DateTime)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
@@ -558,12 +680,28 @@ namespace EQXMedia.TxFileSystem
             new SetLastAccessTimeOperation(this, path, lastAccessTimeUtc, asUtc: true).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetLastAccessTimeUtc(SafeFileHandle, DateTime)" />
+        public void SetLastAccessTimeUtc(SafeFileHandle fileHandle, DateTime lastAccessTimeUtc)
+        {
+            TxFileSystem.FileSystem.File.SetLastAccessTimeUtc(fileHandle, lastAccessTimeUtc);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.SetLastWriteTime(string, DateTime)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
         public void SetLastWriteTime(string path, DateTime lastWriteTime)
         {
             new SetLastWriteTimeOperation(this, path, lastWriteTime).Execute();
         }
+
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetLastWriteTime(SafeFileHandle, DateTime)" />
+        public void SetLastWriteTime(SafeFileHandle fileHandle, DateTime lastWriteTime)
+        {
+            TxFileSystem.FileSystem.File.SetLastWriteTime(fileHandle, lastWriteTime);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.File.SetLastWriteTimeUtc(string, DateTime)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
@@ -572,6 +710,14 @@ namespace EQXMedia.TxFileSystem
             new SetLastWriteTimeOperation(this, path, lastWriteTimeUtc, asUtc: true).Execute();
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.SetLastWriteTimeUtc(SafeFileHandle, DateTime)" />
+        public void SetLastWriteTimeUtc(SafeFileHandle fileHandle, DateTime lastWriteTimeUtc)
+        {
+            TxFileSystem.FileSystem.File.SetLastWriteTimeUtc(fileHandle, lastWriteTimeUtc);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.WriteAllBytes(string, byte[])" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
         public void WriteAllBytes(string path, byte[] bytes)
@@ -579,12 +725,31 @@ namespace EQXMedia.TxFileSystem
             new WriteAllBytesOperation(this, path, bytes).Execute();
         }
 
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.WriteAllBytes(string, ReadOnlySpan{byte})" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public void WriteAllBytes(string path, ReadOnlySpan<byte> bytes)
+        {
+            new WriteAllBytesOperation(this, path, bytes.ToArray()).Execute();
+        }
+#endif
+
 #if ASYNC_IO
         /// <inheritdoc cref="System.IO.File.WriteAllBytesAsync(string, byte[], CancellationToken)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
         public Task WriteAllBytesAsync(string path, byte[] bytes, CancellationToken cancellationToken = default)
         {
             return new WriteAllBytesOperation(this, path, bytes).ExecuteAsync(cancellationToken);
+        }
+#endif
+
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.WriteAllBytesAsync(string, ReadOnlyMemory{byte}, CancellationToken)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public Task WriteAllBytesAsync(string path, ReadOnlyMemory<byte> bytes,
+            CancellationToken cancellationToken = default)
+        {
+            return new WriteAllBytesOperation(this, path, bytes.ToArray()).ExecuteAsync(cancellationToken);
         }
 #endif
 
@@ -663,6 +828,22 @@ namespace EQXMedia.TxFileSystem
             new WriteAllTextOperation(this, path, contents, encoding).Execute();
         }
 
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.WriteAllText(string, ReadOnlySpan{char})" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public void WriteAllText(string path, ReadOnlySpan<char> contents)
+        {
+            new WriteAllTextOperation(this, path, new string(contents)).Execute();
+        }
+
+        /// <inheritdoc cref="System.IO.File.WriteAllText(string, ReadOnlySpan{char}, Encoding)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public void WriteAllText(string path, ReadOnlySpan<char> contents, Encoding encoding)
+        {
+            new WriteAllTextOperation(this, path, new string(contents), encoding).Execute();
+        }
+#endif
+
 #if ASYNC_IO
         /// <inheritdoc cref="System.IO.File.WriteAllTextAsync(string, string, CancellationToken)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
@@ -677,6 +858,24 @@ namespace EQXMedia.TxFileSystem
             CancellationToken cancellationToken = default)
         {
             return new WriteAllTextOperation(this, path, contents, encoding).ExecuteAsync(cancellationToken);
+        }
+#endif
+
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.WriteAllTextAsync(string, ReadOnlyMemory{char}, CancellationToken)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public Task WriteAllTextAsync(string path, ReadOnlyMemory<char> contents,
+            CancellationToken cancellationToken = default)
+        {
+            return new WriteAllTextOperation(this, path, contents.ToString()).ExecuteAsync(cancellationToken);
+        }
+
+        /// <inheritdoc cref="System.IO.File.WriteAllTextAsync(string, ReadOnlyMemory{char}, Encoding, CancellationToken)" />
+        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
+        public Task WriteAllTextAsync(string path, ReadOnlyMemory<char> contents, Encoding encoding,
+            CancellationToken cancellationToken = default)
+        {
+            return new WriteAllTextOperation(this, path, contents.ToString(), encoding).ExecuteAsync(cancellationToken);
         }
 #endif
 
@@ -713,6 +912,15 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.File.GetUnixFileMode(path);
         }
 
+#if NET8_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.File.GetUnixFileMode(SafeFileHandle)" />
+        [UnsupportedOSPlatform("windows")]
+        public UnixFileMode GetUnixFileMode(SafeFileHandle fileHandle)
+        {
+            return TxFileSystem.FileSystem.File.GetUnixFileMode(fileHandle);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.File.SetUnixFileMode(string, UnixFileMode)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
         [UnsupportedOSPlatform("windows")]
@@ -720,106 +928,15 @@ namespace EQXMedia.TxFileSystem
         {
             new SetUnixFileModeOperation(this, path, mode).Execute();
         }
-#endif
 
 #if NET8_0_OR_GREATER
-        /// <inheritdoc cref="System.IO.File.GetAttributes(SafeFileHandle)" />
-        public FileAttributes GetAttributes(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetAttributes(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetCreationTime(SafeFileHandle)" />
-        public DateTime GetCreationTime(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetCreationTime(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetCreationTimeUtc(SafeFileHandle)" />
-        public DateTime GetCreationTimeUtc(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetCreationTimeUtc(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetLastAccessTime(SafeFileHandle)" />
-        public DateTime GetLastAccessTime(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetLastAccessTime(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetLastAccessTimeUtc(SafeFileHandle)" />
-        public DateTime GetLastAccessTimeUtc(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetLastAccessTimeUtc(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetLastWriteTime(SafeFileHandle)" />
-        public DateTime GetLastWriteTime(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetLastWriteTime(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetLastWriteTimeUtc(SafeFileHandle)" />
-        public DateTime GetLastWriteTimeUtc(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetLastWriteTimeUtc(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.GetUnixFileMode(SafeFileHandle)" />
-        [UnsupportedOSPlatform("windows")]
-        public UnixFileMode GetUnixFileMode(SafeFileHandle fileHandle)
-        {
-            return TxFileSystem.FileSystem.File.GetUnixFileMode(fileHandle);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetAttributes(SafeFileHandle, FileAttributes)" />
-        public void SetAttributes(SafeFileHandle fileHandle, FileAttributes fileAttributes)
-        {
-            TxFileSystem.FileSystem.File.SetAttributes(fileHandle, fileAttributes);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetCreationTime(SafeFileHandle, DateTime)" />
-        public void SetCreationTime(SafeFileHandle fileHandle, DateTime creationTime)
-        {
-            TxFileSystem.FileSystem.File.SetCreationTime(fileHandle, creationTime);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetCreationTimeUtc(SafeFileHandle, DateTime)" />
-        public void SetCreationTimeUtc(SafeFileHandle fileHandle, DateTime creationTimeUtc)
-        {
-            TxFileSystem.FileSystem.File.SetCreationTimeUtc(fileHandle, creationTimeUtc);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetLastAccessTime(SafeFileHandle, DateTime)" />
-        public void SetLastAccessTime(SafeFileHandle fileHandle, DateTime lastAccessTime)
-        {
-            TxFileSystem.FileSystem.File.SetLastAccessTime(fileHandle, lastAccessTime);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetLastAccessTimeUtc(SafeFileHandle, DateTime)" />
-        public void SetLastAccessTimeUtc(SafeFileHandle fileHandle, DateTime lastAccessTimeUtc)
-        {
-            TxFileSystem.FileSystem.File.SetLastAccessTimeUtc(fileHandle, lastAccessTimeUtc);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetLastWriteTime(SafeFileHandle, DateTime)" />
-        public void SetLastWriteTime(SafeFileHandle fileHandle, DateTime lastWriteTime)
-        {
-            TxFileSystem.FileSystem.File.SetLastWriteTime(fileHandle, lastWriteTime);
-        }
-
-        /// <inheritdoc cref="System.IO.File.SetLastWriteTimeUtc(SafeFileHandle, DateTime)" />
-        public void SetLastWriteTimeUtc(SafeFileHandle fileHandle, DateTime lastWriteTimeUtc)
-        {
-            TxFileSystem.FileSystem.File.SetLastWriteTimeUtc(fileHandle, lastWriteTimeUtc);
-        }
-
         /// <inheritdoc cref="System.IO.File.SetUnixFileMode(SafeFileHandle, UnixFileMode)" />
         [UnsupportedOSPlatform("windows")]
         public void SetUnixFileMode(SafeFileHandle fileHandle, UnixFileMode mode)
         {
             TxFileSystem.FileSystem.File.SetUnixFileMode(fileHandle, mode);
         }
+#endif
 #endif
 
 #if NET9_0_OR_GREATER
@@ -850,81 +967,6 @@ namespace EQXMedia.TxFileSystem
             CancellationToken cancellationToken = default)
         {
             return new AppendAllBytesOperation(this, path, bytes).ExecuteAsync(cancellationToken);
-        }
-
-        /// <inheritdoc cref="System.IO.File.AppendAllText(string, ReadOnlySpan{char})" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public void AppendAllText(string path, ReadOnlySpan<char> contents)
-        {
-            new AppendAllTextOperation(this, path, new string(contents)).Execute();
-        }
-
-        /// <inheritdoc cref="System.IO.File.AppendAllText(string, ReadOnlySpan{char}, Encoding)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public void AppendAllText(string path, ReadOnlySpan<char> contents, Encoding encoding)
-        {
-            new AppendAllTextOperation(this, path, new string(contents), encoding).Execute();
-        }
-
-        /// <inheritdoc cref="System.IO.File.AppendAllTextAsync(string, ReadOnlyMemory{char}, CancellationToken)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public Task AppendAllTextAsync(string path, ReadOnlyMemory<char> contents,
-            CancellationToken cancellationToken = default)
-        {
-            return new AppendAllTextOperation(this, path, contents.ToString()).ExecuteAsync(cancellationToken);
-        }
-
-        /// <inheritdoc cref="System.IO.File.AppendAllTextAsync(string, ReadOnlyMemory{char}, Encoding, CancellationToken)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public Task AppendAllTextAsync(string path, ReadOnlyMemory<char> contents, Encoding encoding,
-            CancellationToken cancellationToken = default)
-        {
-            return new AppendAllTextOperation(this, path, contents.ToString(), encoding).ExecuteAsync(cancellationToken);
-        }
-
-        /// <inheritdoc cref="System.IO.File.WriteAllBytes(string, ReadOnlySpan{byte})" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public void WriteAllBytes(string path, ReadOnlySpan<byte> bytes)
-        {
-            new WriteAllBytesOperation(this, path, bytes.ToArray()).Execute();
-        }
-
-        /// <inheritdoc cref="System.IO.File.WriteAllBytesAsync(string, ReadOnlyMemory{byte}, CancellationToken)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public Task WriteAllBytesAsync(string path, ReadOnlyMemory<byte> bytes,
-            CancellationToken cancellationToken = default)
-        {
-            return new WriteAllBytesOperation(this, path, bytes.ToArray()).ExecuteAsync(cancellationToken);
-        }
-
-        /// <inheritdoc cref="System.IO.File.WriteAllText(string, ReadOnlySpan{char})" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public void WriteAllText(string path, ReadOnlySpan<char> contents)
-        {
-            new WriteAllTextOperation(this, path, new string(contents)).Execute();
-        }
-
-        /// <inheritdoc cref="System.IO.File.WriteAllText(string, ReadOnlySpan{char}, Encoding)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public void WriteAllText(string path, ReadOnlySpan<char> contents, Encoding encoding)
-        {
-            new WriteAllTextOperation(this, path, new string(contents), encoding).Execute();
-        }
-
-        /// <inheritdoc cref="System.IO.File.WriteAllTextAsync(string, ReadOnlyMemory{char}, CancellationToken)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public Task WriteAllTextAsync(string path, ReadOnlyMemory<char> contents,
-            CancellationToken cancellationToken = default)
-        {
-            return new WriteAllTextOperation(this, path, contents.ToString()).ExecuteAsync(cancellationToken);
-        }
-
-        /// <inheritdoc cref="System.IO.File.WriteAllTextAsync(string, ReadOnlyMemory{char}, Encoding, CancellationToken)" />
-        /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Operations/Operation[@kind="FileOperation" and @type="modify"]/*' />
-        public Task WriteAllTextAsync(string path, ReadOnlyMemory<char> contents, Encoding encoding,
-            CancellationToken cancellationToken = default)
-        {
-            return new WriteAllTextOperation(this, path, contents.ToString(), encoding).ExecuteAsync(cancellationToken);
         }
 #endif
 

@@ -1,12 +1,13 @@
 using System.IO.Abstractions;
+#if SUPPORTED_OS_PLATFORM
+using System.Runtime.Versioning;
+#endif
 using System.Security.AccessControl;
 using global::EQXMedia.TxFileSystem.Abstractions;
 
 namespace EQXMedia.TxFileSystem.Operations.Directories
 {
 #if SUPPORTED_OS_PLATFORM
-    using System.Runtime.Versioning;
-
     [SupportedOSPlatform("windows")]
 #endif
     internal sealed class GetAccessControlOperation : DirectoryOperation, IReturningOperation<DirectorySecurity>

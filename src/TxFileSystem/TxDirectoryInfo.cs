@@ -35,7 +35,9 @@ namespace EQXMedia.TxFileSystem
         /// </summary>
         /// <param name="directoryName">The path of the directory to get information from.</param>
         /// <returns>The information about the directory.</returns>
+#pragma warning disable S1133
         [Obsolete("Use New(string) instead.")]
+#pragma warning restore S1133
         public IDirectoryInfo FromDirectoryName(string directoryName)
         {
             return TxFileSystem.FileSystem.DirectoryInfo.New(directoryName);

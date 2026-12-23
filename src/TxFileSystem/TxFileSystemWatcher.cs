@@ -33,7 +33,9 @@ namespace EQXMedia.TxFileSystem
 
         /// <inheritdoc cref="System.IO.FileSystemWatcher()" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Classes/Class[@type="TxFileSystemWatcher" and @method="CreateNew"]/*' />
+#pragma warning disable S1133
         [Obsolete("Use New() instead.")]
+#pragma warning restore S1133
         public IFileSystemWatcher CreateNew()
         {
             return TxFileSystem.FileSystem.FileSystemWatcher.New();
@@ -41,7 +43,9 @@ namespace EQXMedia.TxFileSystem
 
         /// <inheritdoc cref="System.IO.FileSystemWatcher(string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Classes/Class[@type="TxFileSystemWatcher" and @method="CreateNew"]/*' />
+#pragma warning disable S1133
         [Obsolete("Use New(string) instead.")]
+#pragma warning restore S1133
         public IFileSystemWatcher CreateNew(string path)
         {
             return TxFileSystem.FileSystem.FileSystemWatcher.New(path);
@@ -49,7 +53,9 @@ namespace EQXMedia.TxFileSystem
 
         /// <inheritdoc cref="System.IO.FileSystemWatcher(string, string)" />
         /// <include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" path='TxFileSystem.BaseDocs/Extensions/Classes/Class[@type="TxFileSystemWatcher" and @method="CreateNew"]/*' />
+#pragma warning disable S1133
         [Obsolete("Use New(string, string) instead.")]
+#pragma warning restore S1133
         public IFileSystemWatcher CreateNew(string path, string filter)
         {
             return TxFileSystem.FileSystem.FileSystemWatcher.New(path, filter);

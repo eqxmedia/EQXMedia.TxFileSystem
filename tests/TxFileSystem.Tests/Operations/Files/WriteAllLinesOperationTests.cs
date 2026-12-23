@@ -13,6 +13,8 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
 {
     public sealed class WriteAllLinesOperationTests
     {
+        private static readonly string[] SampleLines = new string[] { "line one", "line two" };
+
         [Fact, FsFact]
         public void WriteAllLinesOperation_ContentsArray_CalledOnce()
         {
@@ -23,7 +25,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             fileSystemMock.Setup(f => f.File.WriteAllLines(It.IsAny<string>(), It.IsAny<string[]>()));
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" });
+            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", SampleLines);
 
             fileSystemMock.Verify(f => f.File.WriteAllLines(It.IsAny<string>(), It.IsAny<string[]>()),
                 Times.Once);
@@ -39,7 +41,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             fileSystemMock.Setup(f => f.File.WriteAllLines(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()));
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" }
+            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", SampleLines
                 .AsEnumerable());
 
             fileSystemMock.Verify(f => f.File.WriteAllLines(It.IsAny<string>(), It.IsAny<IEnumerable<string>>()),
@@ -57,7 +59,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
                 It.IsAny<Encoding>()));
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" },
+            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", SampleLines,
                 Encoding.ASCII);
 
             fileSystemMock.Verify(f => f.File.WriteAllLines(It.IsAny<string>(), It.IsAny<string[]>(),
@@ -75,7 +77,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
                 It.IsAny<Encoding>()));
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" }
+            txFileSystem.File.WriteAllLines("/tmp/filetowritelinesinto.txt", SampleLines
                 .AsEnumerable(), Encoding.ASCII);
 
             fileSystemMock.Verify(f => f.File.WriteAllLines(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(),
@@ -96,7 +98,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             var cancellationTokenSource = new CancellationTokenSource();
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" },
+            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", SampleLines,
                 cancellationTokenSource.Token);
 
             fileSystemMock.Verify(f => f.File.WriteAllLinesAsync(It.IsAny<string>(), It.IsAny<string[]>(),
@@ -116,7 +118,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             var cancellationTokenSource = new CancellationTokenSource();
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" }
+            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", SampleLines
                 .AsEnumerable(), cancellationTokenSource.Token);
 
             fileSystemMock.Verify(f => f.File.WriteAllLinesAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(),
@@ -136,7 +138,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             var cancellationTokenSource = new CancellationTokenSource();
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" },
+            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", SampleLines,
                 Encoding.ASCII, cancellationTokenSource.Token);
 
             fileSystemMock.Verify(f => f.File.WriteAllLinesAsync(It.IsAny<string>(), It.IsAny<string[]>(),
@@ -156,7 +158,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
             var cancellationTokenSource = new CancellationTokenSource();
 
             var txFileSystem = new TxFileSystem(fileSystemMock.Object);
-            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", new string[] { "line one", "line two" }
+            txFileSystem.File.WriteAllLinesAsync("/tmp/filetowritelinesinto.txt", SampleLines
                 .AsEnumerable(), Encoding.ASCII, cancellationTokenSource.Token);
 
             fileSystemMock.Verify(f => f.File.WriteAllLinesAsync(It.IsAny<string>(), It.IsAny<IEnumerable<string>>(),

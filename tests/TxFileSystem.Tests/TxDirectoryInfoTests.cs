@@ -20,7 +20,9 @@ namespace EQXMedia.TxFileSystem.Tests
                 var txFileSystem = new TxFileSystem(mockFileSystem);
                 txFileSystem.Directory.CreateDirectory("/tmp");
                 txFileSystem.Directory.CreateDirectory(dirName);
+#pragma warning disable CS0618
                 dirInfo = txFileSystem.DirectoryInfo.FromDirectoryName(dirName);
+#pragma warning restore CS0618
 
                 transactionScope.Complete();
             }

@@ -1,5 +1,8 @@
 using System;
 using System.IO.Abstractions.TestingHelpers;
+#if SUPPORTED_OS_PLATFORM
+using System.Runtime.Versioning;
+#endif
 using System.Security.AccessControl;
 using System.Transactions;
 using global::EQXMedia.TxFileSystem.Tests.Attributes;
@@ -7,10 +10,6 @@ using Xunit;
 
 namespace EQXMedia.TxFileSystem.Tests.Operations.Files
 {
-#if SUPPORTED_OS_PLATFORM
-    using System.Runtime.Versioning;
-#endif
-
     public sealed class SetAccessControlOperationTests
     {
 #if SUPPORTED_OS_PLATFORM

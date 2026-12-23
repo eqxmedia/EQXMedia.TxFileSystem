@@ -55,7 +55,7 @@
     <WarnOnMissingSourceContext>False</WarnOnMissingSourceContext>
     <CopyrightHref>https://raw.githubusercontent.com/eqxmedianl/EQXMedia.TxFileSystem/main/LICENSE</CopyrightHref>
     <CopyrightText>Copyright %28c%29 2021, EQX Media B.V. - All rights reserved.</CopyrightText>
-    <FeedbackEMailAddress>txfilesystem%40eqx-media.nl</FeedbackEMailAddress>
+    <FeedbackEMailAddress>txfilesystem%40eqxmedia.com</FeedbackEMailAddress>
     <FeedbackEMailLinkText>the TxFileSystem Development Team</FeedbackEMailLinkText>
     <PlugInConfigurations>
       <PlugInConfig id="Version Builder" enabled="True">

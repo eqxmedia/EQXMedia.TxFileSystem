@@ -38,7 +38,7 @@ namespace EQXMedia.TxFileSystem.Tests.Attributes
                         {
                             var fileInfoMock = new Mock<IFileInfo>();
                             fileInfoMock.SetupGet(i => i.Name)
-                                .Returns(p.Substring(p.LastIndexOf(@"/") + 1));
+                                .Returns(p.Substring(p.LastIndexOf('/') + 1));
 
                             return fileInfoMock.Object;
                         });
@@ -51,7 +51,7 @@ namespace EQXMedia.TxFileSystem.Tests.Attributes
                 {
                     var parentDirectoryInfoMock = new Mock<IDirectoryInfo>();
                     parentDirectoryInfoMock.SetupGet(d => d.FullName)
-                        .Returns(p.Substring(0, p.LastIndexOf(@"/")));
+                        .Returns(p.Substring(0, p.LastIndexOf('/')));
 
                     var directoryInfoMock = new Mock<IDirectoryInfo>();
                     directoryInfoMock.SetupGet(d => d.Parent)

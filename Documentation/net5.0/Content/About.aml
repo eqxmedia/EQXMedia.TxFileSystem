@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <topic id="About" revisionNumber="1">
   <developerConceptualDocument
     xmlns="http://ddue.schemas.microsoft.com/authoring/2003/5"
@@ -127,7 +127,7 @@
       <externalLink>
         <linkText>Website of EQX Media B.V.</linkText>
         <linkAlternateText>Go to the website of EQX Media B.V.</linkAlternateText>
-        <linkUri>https://www.eqx-media.nl/</linkUri>
+        <linkUri>https://www.eqxmedia.com/</linkUri>
         <linkTarget>_blank</linkTarget>
       </externalLink>
 

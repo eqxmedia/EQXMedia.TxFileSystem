@@ -74,11 +74,27 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.Path.Combine(path1, path2, path3, path4);
         }
 
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.Path.Combine(ReadOnlySpan{string})" />
+        public string Combine(params ReadOnlySpan<string> paths)
+        {
+            return TxFileSystem.FileSystem.Path.Combine(paths);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.Path.GetDirectoryName(string)" />
         public string GetDirectoryName(string path)
         {
             return TxFileSystem.FileSystem.Path.GetDirectoryName(path);
         }
+
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.GetDirectoryName(ReadOnlySpan{char})" />
+        public ReadOnlySpan<char> GetDirectoryName(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.GetDirectoryName(path);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.Path.GetExtension(string)" />
         public string GetExtension(string path)
@@ -86,17 +102,41 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.Path.GetExtension(path);
         }
 
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.GetExtension(ReadOnlySpan{char})" />
+        public ReadOnlySpan<char> GetExtension(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.GetExtension(path);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.Path.GetFileName(string)" />
         public string GetFileName(string path)
         {
             return TxFileSystem.FileSystem.Path.GetFileName(path);
         }
 
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.GetFileName(ReadOnlySpan{char})" />
+        public ReadOnlySpan<char> GetFileName(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.GetFileName(path);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.Path.GetFileNameWithoutExtension(string)" />
         public string GetFileNameWithoutExtension(string path)
         {
             return TxFileSystem.FileSystem.Path.GetFileNameWithoutExtension(path);
         }
+
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.GetFileNameWithoutExtension(ReadOnlySpan{char})" />
+        public ReadOnlySpan<char> GetFileNameWithoutExtension(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.GetFileNameWithoutExtension(path);
+        }
+#endif
 
         /// <inheritdoc cref="System.IO.Path.GetFullPath(string)" />
         public string GetFullPath(string path)
@@ -130,6 +170,14 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.Path.GetPathRoot(path);
         }
 
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.GetPathRoot(ReadOnlySpan{char})" />
+        public ReadOnlySpan<char> GetPathRoot(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.GetPathRoot(path);
+        }
+#endif
+
         /// <inheritdoc cref="System.IO.Path.GetRandomFileName()" />
         public string GetRandomFileName()
         {
@@ -147,7 +195,9 @@ namespace EQXMedia.TxFileSystem
         /// <inheritdoc cref="System.IO.Path.GetTempFileName()" />
         public string GetTempFileName()
         {
+#pragma warning disable CS0618
             return TxFileSystem.FileSystem.Path.GetTempFileName();
+#pragma warning restore CS0618
         }
 
         /// <inheritdoc cref="System.IO.Path.GetTempPath()" />
@@ -162,9 +212,25 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.Path.HasExtension(path);
         }
 
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.HasExtension(ReadOnlySpan{char})" />
+        public bool HasExtension(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.HasExtension(path);
+        }
+#endif
+
 #if PATH_NG
         /// <inheritdoc cref="System.IO.Path.IsPathFullyQualified(string)" />
         public bool IsPathFullyQualified(string path)
+        {
+            return TxFileSystem.FileSystem.Path.IsPathFullyQualified(path);
+        }
+#endif
+
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.IsPathFullyQualified(ReadOnlySpan{char})" />
+        public bool IsPathFullyQualified(ReadOnlySpan<char> path)
         {
             return TxFileSystem.FileSystem.Path.IsPathFullyQualified(path);
         }
@@ -175,6 +241,14 @@ namespace EQXMedia.TxFileSystem
         {
             return TxFileSystem.FileSystem.Path.IsPathRooted(path);
         }
+
+#if !NETFRAMEWORK && !NETSTANDARD2_0
+        /// <inheritdoc cref="System.IO.Path.IsPathRooted(ReadOnlySpan{char})" />
+        public bool IsPathRooted(ReadOnlySpan<char> path)
+        {
+            return TxFileSystem.FileSystem.Path.IsPathRooted(path);
+        }
+#endif
 
 #if PATH_NG
         /// <inheritdoc cref="System.IO.Path.Join(ReadOnlySpan{char}, ReadOnlySpan{char})" />
@@ -188,73 +262,9 @@ namespace EQXMedia.TxFileSystem
         {
             return TxFileSystem.FileSystem.Path.Join(path1, path2, path3);
         }
-
-        /// <inheritdoc cref="System.IO.Path.TryJoin(ReadOnlySpan{char}, ReadOnlySpan{char}, ReadOnlySpan{char}, Span{char}, out int)" />
-        public bool TryJoin(ReadOnlySpan<char> path1, ReadOnlySpan<char> path2, ReadOnlySpan<char> path3,
-            Span<char> destination, out int charsWritten)
-        {
-            return TxFileSystem.FileSystem.Path.TryJoin(path1, path2, path3, destination, out charsWritten);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.TryJoin(ReadOnlySpan{char}, ReadOnlySpan{char}, Span{char}, out int)" />
-        public bool TryJoin(ReadOnlySpan<char> path1, ReadOnlySpan<char> path2, Span<char> destination,
-            out int charsWritten)
-        {
-            return TxFileSystem.FileSystem.Path.TryJoin(path1, path2, destination, out charsWritten);
-        }
-
 #endif
 
-#if !NETFRAMEWORK
-#if !NETSTANDARD2_0
-        /// <inheritdoc cref="System.IO.Path.HasExtension(ReadOnlySpan{char})" />
-        public bool HasExtension(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.HasExtension(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.IsPathFullyQualified(ReadOnlySpan{char})" />
-        public bool IsPathFullyQualified(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.IsPathFullyQualified(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.IsPathRooted(ReadOnlySpan{char})" />
-        public bool IsPathRooted(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.IsPathRooted(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.GetDirectoryName(ReadOnlySpan{char})" />
-        public ReadOnlySpan<char> GetDirectoryName(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.GetDirectoryName(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.GetExtension(ReadOnlySpan{char})" />
-        public ReadOnlySpan<char> GetExtension(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.GetExtension(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.GetFileName(ReadOnlySpan{char})" />
-        public ReadOnlySpan<char> GetFileName(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.GetFileName(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.GetFileNameWithoutExtension(ReadOnlySpan{char})" />
-        public ReadOnlySpan<char> GetFileNameWithoutExtension(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.GetFileNameWithoutExtension(path);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.GetPathRoot(ReadOnlySpan{char})" />
-        public ReadOnlySpan<char> GetPathRoot(ReadOnlySpan<char> path)
-        {
-            return TxFileSystem.FileSystem.Path.GetPathRoot(path);
-        }
-
+#if !NETFRAMEWORK && !NETSTANDARD2_0
 #if !NETSTANDARD2_1
         /// <inheritdoc cref="System.IO.Path.Join(string, string)" />
 #else
@@ -288,6 +298,45 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.Path.Join(paths);
         }
 
+        /// <inheritdoc cref="System.IO.Path.Join(ReadOnlySpan{char}, ReadOnlySpan{char}, ReadOnlySpan{char}, ReadOnlySpan{char})" />
+        public string Join(ReadOnlySpan<char> path1, ReadOnlySpan<char> path2, ReadOnlySpan<char> path3, ReadOnlySpan<char> path4)
+        {
+            return TxFileSystem.FileSystem.Path.Join(path1, path2, path3, path4);
+        }
+
+        /// <inheritdoc cref="System.IO.Path.Join(string, string, string, string)" />
+        public string Join(string path1, string path2, string path3, string path4)
+        {
+            return TxFileSystem.FileSystem.Path.Join(path1, path2, path3, path4);
+        }
+#endif
+
+#if NET9_0_OR_GREATER
+        /// <inheritdoc cref="System.IO.Path.Join(ReadOnlySpan{string})" />
+        public string Join(params ReadOnlySpan<string> paths)
+        {
+            return TxFileSystem.FileSystem.Path.Join(paths);
+        }
+#endif
+#endif
+
+#if PATH_NG
+        /// <inheritdoc cref="System.IO.Path.TryJoin(ReadOnlySpan{char}, ReadOnlySpan{char}, ReadOnlySpan{char}, Span{char}, out int)" />
+        public bool TryJoin(ReadOnlySpan<char> path1, ReadOnlySpan<char> path2, ReadOnlySpan<char> path3,
+            Span<char> destination, out int charsWritten)
+        {
+            return TxFileSystem.FileSystem.Path.TryJoin(path1, path2, path3, destination, out charsWritten);
+        }
+
+        /// <inheritdoc cref="System.IO.Path.TryJoin(ReadOnlySpan{char}, ReadOnlySpan{char}, Span{char}, out int)" />
+        public bool TryJoin(ReadOnlySpan<char> path1, ReadOnlySpan<char> path2, Span<char> destination,
+            out int charsWritten)
+        {
+            return TxFileSystem.FileSystem.Path.TryJoin(path1, path2, destination, out charsWritten);
+        }
+#endif
+
+#if !NETFRAMEWORK && !NETSTANDARD2_0 && !NETSTANDARD2_1
         /// <inheritdoc cref="System.IO.Path.EndsInDirectorySeparator(ReadOnlySpan{char})" />
         public bool EndsInDirectorySeparator(ReadOnlySpan<char> path)
         {
@@ -312,40 +361,12 @@ namespace EQXMedia.TxFileSystem
             return TxFileSystem.FileSystem.Path.TrimEndingDirectorySeparator(path);
         }
 
-        /// <inheritdoc cref="System.IO.Path.Join(ReadOnlySpan{char}, ReadOnlySpan{char}, ReadOnlySpan{char}, ReadOnlySpan{char})" />
-        public string Join(ReadOnlySpan<char> path1, ReadOnlySpan<char> path2, ReadOnlySpan<char> path3, ReadOnlySpan<char> path4)
-        {
-            return TxFileSystem.FileSystem.Path.Join(path1, path2, path3, path4);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.Join(string, string, string, string)" />
-        public string Join(string path1, string path2, string path3, string path4)
-        {
-            return TxFileSystem.FileSystem.Path.Join(path1, path2, path3, path4);
-        }
-
 #if NET7_0_OR_GREATER
         /// <inheritdoc cref="System.IO.Path.Exists(string)" />
         public bool Exists(string path)
         {
             return TxFileSystem.FileSystem.Path.Exists(path);
         }
-#endif
-
-#if NET9_0_OR_GREATER
-        /// <inheritdoc cref="System.IO.Path.Combine(ReadOnlySpan{string})" />
-        public string Combine(params ReadOnlySpan<string> paths)
-        {
-            return TxFileSystem.FileSystem.Path.Combine(paths);
-        }
-
-        /// <inheritdoc cref="System.IO.Path.Join(ReadOnlySpan{string})" />
-        public string Join(params ReadOnlySpan<string> paths)
-        {
-            return TxFileSystem.FileSystem.Path.Join(paths);
-        }
-#endif
-#endif
 #endif
 #endif
     }

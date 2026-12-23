@@ -11,7 +11,9 @@ namespace EQXMedia.TxFileSystem.Operations.Files
         {
             _path = path;
 
+#pragma warning disable S1699
             Backup();
+#pragma warning restore S1699
         }
 
         public abstract override OperationType OperationType { get; }
