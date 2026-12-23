@@ -1,15 +1,14 @@
 using System;
 using System.IO;
 using System.IO.Abstractions;
+#if NET5_0_OR_GREATER
+using System.Runtime.Versioning;
+#endif
 using global::EQXMedia.TxFileSystem.Operations.FileStreams;
 using Microsoft.Win32.SafeHandles;
 
 namespace EQXMedia.TxFileSystem
 {
-#if NET5_0_OR_GREATER
-    using System.Runtime.Versioning;
-#endif
-
     /// <summary>
     ///   Transactional file stream exposes a factory to create a <see cref="System.IO.Stream" /> for a file, 
     ///   supporting both synchronous and asynchronous read and write operations.

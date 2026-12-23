@@ -35,7 +35,9 @@ namespace EQXMedia.TxFileSystem
         /// </summary>
         /// <param name="fileName">The path of the file to get information from.</param>
         /// <returns>The information about the file.</returns>
+#pragma warning disable S1133
         [Obsolete("Use New(string) instead.")]
+#pragma warning restore S1133
         public IFileInfo FromFileName(string fileName)
         {
             return TxFileSystem.FileSystem.FileInfo.New(fileName);

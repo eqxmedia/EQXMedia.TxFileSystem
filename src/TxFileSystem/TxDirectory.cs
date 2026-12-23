@@ -2,15 +2,14 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.IO.Abstractions;
+#if SUPPORTED_OS_PLATFORM
+using System.Runtime.Versioning;
+#endif
 using System.Security.AccessControl;
 using global::EQXMedia.TxFileSystem.Operations.Directories;
 
 namespace EQXMedia.TxFileSystem
 {
-#if SUPPORTED_OS_PLATFORM
-    using System.Runtime.Versioning;
-#endif
-
     /// <summary>
     ///   Transactional directory exposes methods for creating, moving, enumerating through directories 
     ///   and subdirectories and so on.

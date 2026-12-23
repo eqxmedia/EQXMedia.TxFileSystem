@@ -138,10 +138,10 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Directories
             Assert.True(authorizationRule.FileSystemRights.HasFlag(FileSystemRights.Read));
 
             var identityUserName = authorizationRule.IdentityReference.Value;
-            if (identityUserName.Contains(@"\"))
+            var lastSlashIndex = identityUserName.LastIndexOf('\\');
+            if (lastSlashIndex >= 0)
             {
-                var startPos = identityUserName.LastIndexOf(@"\") + 1;
-                identityUserName = identityUserName.Substring(startPos, identityUserName.Length - startPos);
+                identityUserName = identityUserName.Substring(lastSlashIndex + 1);
             }
 
             Assert.Equal(Environment.UserName, identityUserName);

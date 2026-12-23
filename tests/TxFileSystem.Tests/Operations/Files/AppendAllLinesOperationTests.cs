@@ -10,6 +10,8 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
 {
     public sealed class AppendAllLinesOperationTests
     {
+        private static readonly string[] InitialContentsLine = new[] { "Initial contents" };
+
         [Fact]
         public void AppendAllLinesOperation_EqualsAllWrittenLines()
         {
@@ -29,7 +31,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
 
             txFileSystem.File.AppendAllLines("/tmp/filetoappendto.txt", lines.ToList());
 
-            lines = new[] { "Initial contents" }.Concat(lines).ToArray();
+            lines = InitialContentsLine.Concat(lines).ToArray();
 
             Assert.Equal(lines, txFileSystem.File.ReadAllLines("/tmp/filetoappendto.txt"));
         }
@@ -92,7 +94,7 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.Files
                 transactionScope.Complete();
             }
 
-            lines = new[] { "Initial contents" }.Concat(lines).ToArray();
+            lines = InitialContentsLine.Concat(lines).ToArray();
 
             Assert.Equal(lines, txFileSystem.File.ReadAllLines("/tmp/filetoappendto.txt"));
         }

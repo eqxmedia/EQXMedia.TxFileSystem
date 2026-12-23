@@ -96,5 +96,39 @@ namespace EQXMedia.TxFileSystem.Tests
             Assert.IsAssignableFrom<IFileSystemWatcher>(fileSystemWatcherReturned);
             Assert.Equal(mockFileSystemWatcher.Object, fileSystemWatcherReturned);
         }
+
+        [Fact]
+        public void TxFileSystemWatcher_FileSystem_ReturnsParentTxFileSystem()
+        {
+            var mockFileSystem = new MockFileSystem();
+            var txFileSystem = new TxFileSystem(mockFileSystem);
+
+            Assert.Same(txFileSystem, txFileSystem.FileSystemWatcher.FileSystem);
+        }
+
+        [Fact, FsFact]
+        public void TxFileSystemWatcher_ObsoleteCreateNewAndWrap_DelegateToWrappedFactory()
+        {
+            var attr = (FsFactAttribute)Attribute.GetCustomAttribute(MethodBase.GetCurrentMethod(),
+                typeof(FsFactAttribute));
+            var fileSystemMock = attr.GetMock<IFileSystem>();
+
+            var mockFactory = new Mock<IFileSystemWatcherFactory>();
+            var mockWatcher = new Mock<IFileSystemWatcher>();
+            fileSystemMock.SetupGet(f => f.FileSystemWatcher).Returns(mockFactory.Object);
+            mockFactory.Setup(f => f.New()).Returns(mockWatcher.Object);
+            mockFactory.Setup(f => f.New("/tmp")).Returns(mockWatcher.Object);
+            mockFactory.Setup(f => f.New("/tmp", "*.txt")).Returns(mockWatcher.Object);
+            mockFactory.Setup(f => f.Wrap(null)).Returns((IFileSystemWatcher)null);
+
+            var txFileSystem = new TxFileSystem(fileSystemMock.Object);
+
+#pragma warning disable CS0618
+            Assert.Same(mockWatcher.Object, txFileSystem.FileSystemWatcher.CreateNew());
+            Assert.Same(mockWatcher.Object, txFileSystem.FileSystemWatcher.CreateNew("/tmp"));
+            Assert.Same(mockWatcher.Object, txFileSystem.FileSystemWatcher.CreateNew("/tmp", "*.txt"));
+#pragma warning restore CS0618
+            Assert.Null(txFileSystem.FileSystemWatcher.Wrap(null));
+        }
     }
 }

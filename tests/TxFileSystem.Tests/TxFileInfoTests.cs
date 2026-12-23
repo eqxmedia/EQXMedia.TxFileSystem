@@ -26,7 +26,9 @@ namespace EQXMedia.TxFileSystem.Tests
                 var txFileSystem = new TxFileSystem(mockFileSystem);
                 txFileSystem.Directory.CreateDirectory("/tmp");
                 txFileSystem.File.Create(fileName);
+#pragma warning disable CS0618
                 fileInfo = txFileSystem.FileInfo.FromFileName(fileName);
+#pragma warning restore CS0618
 
                 transactionScope.Complete();
             }
@@ -76,7 +78,9 @@ namespace EQXMedia.TxFileSystem.Tests
             using (var transactionScope = new TransactionScope())
             {
                 txFileSystem = new TxFileSystem(mockFileSystem);
+#pragma warning disable CS0618
                 fileInfo = txFileSystem.FileInfo.FromFileName(fileName);
+#pragma warning restore CS0618
 
                 transactionScope.Complete();
             }

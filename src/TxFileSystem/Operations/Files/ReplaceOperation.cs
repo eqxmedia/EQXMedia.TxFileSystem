@@ -118,6 +118,14 @@ namespace EQXMedia.TxFileSystem.Operations.Files
 
         public override void Rollback()
         {
+            RestoreSourceFile();
+            RestoreDestinationFile();
+            RestorePreExistingBackupFile();
+            Delete();
+        }
+
+        private void RestoreSourceFile()
+        {
             if (_existedBefore && _file.TxFileSystem.FileSystem.File.Exists(BackupPath))
             {
                 ClearReadOnlyAttribute(_path);
@@ -128,40 +136,48 @@ namespace EQXMedia.TxFileSystem.Operations.Files
             {
                 new MoveOperation(_file, _destPath, _path).Execute();
             }
+        }
 
-            if (_destPath != null)
+        private void RestoreDestinationFile()
+        {
+            if (_destPath == null)
             {
-                var destBackupPath = _file.GetBackupPath(_destPath, _tempFileUuid);
-                if (_destExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(destBackupPath))
-                {
-                    ClearReadOnlyAttribute(_destPath);
-                    _file.TxFileSystem.FileSystem.File.Copy(destBackupPath, _destPath, overwrite: true);
-                    _destMetadataSnapshot?.Apply(_file.TxFileSystem.FileSystem, _destPath);
-                }
-                else if (!_destExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(_destPath))
-                {
-                    ClearReadOnlyAttribute(_destPath);
-                    _file.TxFileSystem.FileSystem.File.Delete(_destPath);
-                }
+                return;
             }
 
-            if (_destBackupFileName != null)
+            var destBackupPath = _file.GetBackupPath(_destPath, _tempFileUuid);
+            if (_destExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(destBackupPath))
             {
-                var preExistingBackupPath = _file.GetBackupPath(_destBackupFileName, _tempFileUuid);
-                if (_destBackupFileExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(preExistingBackupPath))
-                {
-                    ClearReadOnlyAttribute(_destBackupFileName);
-                    _file.TxFileSystem.FileSystem.File.Copy(preExistingBackupPath, _destBackupFileName, overwrite: true);
-                    _destBackupFileMetadataSnapshot?.Apply(_file.TxFileSystem.FileSystem, _destBackupFileName);
-                }
-                else if (!_destBackupFileExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(_destBackupFileName))
-                {
-                    ClearReadOnlyAttribute(_destBackupFileName);
-                    _file.TxFileSystem.FileSystem.File.Delete(_destBackupFileName);
-                }
+                ClearReadOnlyAttribute(_destPath);
+                _file.TxFileSystem.FileSystem.File.Copy(destBackupPath, _destPath, overwrite: true);
+                _destMetadataSnapshot?.Apply(_file.TxFileSystem.FileSystem, _destPath);
+            }
+            else if (!_destExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(_destPath))
+            {
+                ClearReadOnlyAttribute(_destPath);
+                _file.TxFileSystem.FileSystem.File.Delete(_destPath);
+            }
+        }
+
+        private void RestorePreExistingBackupFile()
+        {
+            if (_destBackupFileName == null)
+            {
+                return;
             }
 
-            Delete();
+            var preExistingBackupPath = _file.GetBackupPath(_destBackupFileName, _tempFileUuid);
+            if (_destBackupFileExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(preExistingBackupPath))
+            {
+                ClearReadOnlyAttribute(_destBackupFileName);
+                _file.TxFileSystem.FileSystem.File.Copy(preExistingBackupPath, _destBackupFileName, overwrite: true);
+                _destBackupFileMetadataSnapshot?.Apply(_file.TxFileSystem.FileSystem, _destBackupFileName);
+            }
+            else if (!_destBackupFileExistedBefore && _file.TxFileSystem.FileSystem.File.Exists(_destBackupFileName))
+            {
+                ClearReadOnlyAttribute(_destBackupFileName);
+                _file.TxFileSystem.FileSystem.File.Delete(_destBackupFileName);
+            }
         }
     }
 }

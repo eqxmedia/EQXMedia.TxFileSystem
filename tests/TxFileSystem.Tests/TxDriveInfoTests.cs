@@ -27,7 +27,9 @@ namespace EQXMedia.TxFileSystem.Tests
             {
                 var txFileSystem = new TxFileSystem(mockFileSystem);
                 var logicalDrives = txFileSystem.Directory.GetLogicalDrives();
+#pragma warning disable CS0618
                 var driveInfo = txFileSystem.DriveInfo.FromDriveName(logicalDrives[0]);
+#pragma warning restore CS0618
 
                 transactionScope.Complete();
 
@@ -128,7 +130,9 @@ namespace EQXMedia.TxFileSystem.Tests
             {
                 var txFileSystem = new TxFileSystem(mockFileSystem);
                 var logicalDrives = txFileSystem.Directory.GetLogicalDrives();
+#pragma warning disable CS0618
                 txFileSystem.DriveInfo.FromDriveName(logicalDrives[0]);
+#pragma warning restore CS0618
                 txFileSystem.DriveInfo.GetDrives();
 
                 Assert.Empty(txFileSystem.Journal._txJournalEntries);

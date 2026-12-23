@@ -11,7 +11,9 @@ namespace EQXMedia.TxFileSystem.Operations.Directories
         {
             _path = path;
 
+#pragma warning disable S1699
             Backup();
+#pragma warning restore S1699
         }
 
         protected DirectoryOperation(TxDirectory directory)

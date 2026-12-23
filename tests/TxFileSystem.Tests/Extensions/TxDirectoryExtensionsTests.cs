@@ -57,7 +57,7 @@ namespace EQXMedia.TxFileSystem.Tests.Extensions
             Assert.True(txFileSystem.File.Exists(DestDirPath(subDirTwoFileTwoFileName, sourceDirPath, destDirPath)));
         }
 
-        private string DestDirPath(string subDirOnePath, string sourceDirPath, string destDirPath)
+        private static string DestDirPath(string subDirOnePath, string sourceDirPath, string destDirPath)
         {
             return subDirOnePath.Replace(sourceDirPath, destDirPath);
         }

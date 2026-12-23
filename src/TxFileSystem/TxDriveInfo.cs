@@ -36,7 +36,9 @@ namespace EQXMedia.TxFileSystem
         /// <param name="driveName">The name of the drive to retrieve information from.</param>
         /// <returns>The information about the drive with the specified name.</returns>
         /// <seealso cref="System.IO.DriveInfo" alt="Resembles System.IO.Abstractions.IDriveInfo" target="_blank"/>
+#pragma warning disable S1133
         [Obsolete("Use New(string) instead.")]
+#pragma warning restore S1133
         public IDriveInfo FromDriveName(string driveName)
         {
             return TxFileSystem.FileSystem.DriveInfo.New(driveName);

@@ -1,15 +1,16 @@
 using System;
+#if NET5_0_OR_GREATER
+using System.IO;
+#endif
 using System.IO.Abstractions.TestingHelpers;
+#if NET5_0_OR_GREATER
+using System.Runtime.Versioning;
+#endif
 using System.Transactions;
 using Xunit;
 
 namespace EQXMedia.TxFileSystem.Tests.Operations.Files
 {
-#if NET5_0_OR_GREATER
-    using System.IO;
-    using System.Runtime.Versioning;
-#endif
-
     public sealed class MoveOperationTests
     {
         [Fact]

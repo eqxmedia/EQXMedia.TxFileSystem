@@ -40,9 +40,11 @@ namespace EQXMedia.TxFileSystem.Exceptions
         /// <param name="info">The serialization information object holding the serialized object data in the name-value form.</param>
         /// <param name="context">The contextual information about the source or destination of the exception.</param>
         /// <exception cref="ArgumentNullException">The <c>info</c> parameter is <c>null</c>.</exception>
+#pragma warning disable SYSLIB0051
         private UnsupportedFileSystemImplementationException(SerializationInfo info, StreamingContext context)
             : base(info, context)
         {
         }
+#pragma warning restore SYSLIB0051
     }
 }

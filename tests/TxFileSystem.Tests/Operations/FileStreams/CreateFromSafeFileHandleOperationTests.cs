@@ -32,25 +32,25 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
 
             var filePtr = Win32NativeMethods.CreateFile(fileName, FileAccess.ReadWrite, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: true);
-
-            Stream fileStream = null;
-
-            using (var transactionScope = new TransactionScope())
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: true))
             {
-                txFileSystem = new TxFileSystem(fileSystem);
-                fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
-                var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
-                fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
-                fileStream.SetLength(fileStream.Length + data.Length);
-                fileStream.Write(data, 0, data.Length);
-                fileStream.Flush();
+                Stream fileStream = null;
 
-                transactionScope.Complete();
+                using (var transactionScope = new TransactionScope())
+                {
+                    txFileSystem = new TxFileSystem(fileSystem);
+                    fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
+                    var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
+                    fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
+                    fileStream.SetLength(fileStream.Length + data.Length);
+                    fileStream.Write(data, 0, data.Length);
+                    fileStream.Flush();
+
+                    transactionScope.Complete();
+                }
+
+                fileStream.Close();
             }
-
-            Win32NativeMethods.CloseHandle(filePtr);
-            fileStream.Close();
 
             Assert.Equal("Original contents" + Environment.NewLine
                 + "Written" + Environment.NewLine, txFileSystem.File.ReadAllText(fileName));
@@ -73,28 +73,28 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
 
             var filePtr = Win32NativeMethods.CreateFile(fileName, FileAccess.ReadWrite, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: true);
-
-            Stream fileStream = null;
-            var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
-
-            Assert.ThrowsAny<Exception>(() =>
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: true))
             {
-                using (var transactionScope = new TransactionScope())
+                Stream fileStream = null;
+                var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
+
+                Assert.ThrowsAny<Exception>(() =>
                 {
-                    txFileSystem = new TxFileSystem(fileSystem);
-                    fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
-                    fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
-                    fileStream.SetLength(fileStream.Length + data.Length);
-                    fileStream.Write(data, 0, data.Length);
-                    fileStream.Flush();
-                }
+                    using (var transactionScope = new TransactionScope())
+                    {
+                        txFileSystem = new TxFileSystem(fileSystem);
+                        fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
+                        fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
+                        fileStream.SetLength(fileStream.Length + data.Length);
+                        fileStream.Write(data, 0, data.Length);
+                        fileStream.Flush();
+                    }
 
-                throw new Exception("Error occurred right after writing to stream");
-            });
+                    throw new Exception("Error occurred right after writing to stream");
+                });
 
-            Win32NativeMethods.CloseHandle(filePtr);
-            fileStream.Close();
+                fileStream.Close();
+            }
 
             Assert.Equal("Original contents" + Environment.NewLine, txFileSystem.File.ReadAllText(fileName));
 
@@ -116,25 +116,27 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
 
             var filePtr = Win32NativeMethods.CreateFile(fileName, FileAccess.ReadWrite, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: false);
-
-            Stream fileStream = null;
-
-            using (var transactionScope = new TransactionScope())
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: false))
             {
-                txFileSystem = new TxFileSystem(fileSystem);
-                fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
-                var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
-                fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
-                fileStream.SetLength(fileStream.Length + data.Length);
-                fileStream.Write(data, 0, data.Length);
-                fileStream.Flush();
+                Stream fileStream = null;
 
-                transactionScope.Complete();
+                using (var transactionScope = new TransactionScope())
+                {
+                    txFileSystem = new TxFileSystem(fileSystem);
+                    fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
+                    var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
+                    fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
+                    fileStream.SetLength(fileStream.Length + data.Length);
+                    fileStream.Write(data, 0, data.Length);
+                    fileStream.Flush();
+
+                    transactionScope.Complete();
+                }
+
+                fileStream.Close();
             }
 
             Win32NativeMethods.CloseHandle(filePtr);
-            fileStream.Close();
 
             Assert.Equal("Original contents" + Environment.NewLine
                 + "Written" + Environment.NewLine, txFileSystem.File.ReadAllText(fileName));
@@ -157,28 +159,30 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
 
             var filePtr = Win32NativeMethods.CreateFile(fileName, FileAccess.ReadWrite, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: false);
-
-            Stream fileStream = null;
-            var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
-
-            Assert.ThrowsAny<Exception>(() =>
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: false))
             {
-                using (var transactionScope = new TransactionScope())
-                {
-                    txFileSystem = new TxFileSystem(fileSystem);
-                    fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
-                    fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
-                    fileStream.SetLength(fileStream.Length + data.Length);
-                    fileStream.Write(data, 0, data.Length);
-                    fileStream.Flush();
+                Stream fileStream = null;
+                var data = Encoding.Default.GetBytes("Written" + Environment.NewLine);
 
-                    throw new Exception("Error occurred right after writing to stream");
-                }
-            });
+                Assert.ThrowsAny<Exception>(() =>
+                {
+                    using (var transactionScope = new TransactionScope())
+                    {
+                        txFileSystem = new TxFileSystem(fileSystem);
+                        fileStream = txFileSystem.FileStream.Create(safeFileHandle, FileAccess.ReadWrite);
+                        fileStream.Seek(fileStream.Length, SeekOrigin.Begin);
+                        fileStream.SetLength(fileStream.Length + data.Length);
+                        fileStream.Write(data, 0, data.Length);
+                        fileStream.Flush();
+
+                        throw new Exception("Error occurred right after writing to stream");
+                    }
+                });
+
+                fileStream.Close();
+            }
 
             Win32NativeMethods.CloseHandle(filePtr);
-            fileStream.Close();
 
             Assert.Equal("Original contents" + Environment.NewLine, txFileSystem.File.ReadAllText(fileName));
 
@@ -198,21 +202,24 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             var fileName = UnitTestUtils.GetTempFileName(txFileSystem);
             var filePtr = Win32NativeMethods.CreateFile(fileName, fileAccess, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: ownsHandle);
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: ownsHandle))
+            {
+                var fileStreamMock = new Mock<FileStream>(MockBehavior.Loose, safeFileHandle, fileAccess);
+                var wrappedStream = new Mock<FileSystemStream>(fileStreamMock.Object, fileName, false).Object;
 
-            var fileStreamMock = new Mock<FileStream>(MockBehavior.Loose, safeFileHandle, fileAccess);
-            var wrappedStream = new Mock<FileSystemStream>(fileStreamMock.Object, fileName, false).Object;
+                fileSystemMock.Setup(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
+                    It.Is<FileAccess>((a) => a == fileAccess)))
+                    .Returns(wrappedStream);
 
-            fileSystemMock.Setup(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
-                It.Is<FileAccess>((a) => a == fileAccess)))
-                .Returns(wrappedStream);
+                var fileStreamReturned = txFileSystem.FileStream.New(safeFileHandle, fileAccess);
 
-            var fileStreamReturned = txFileSystem.FileStream.New(safeFileHandle, fileAccess);
+                fileSystemMock.Verify(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
+                    It.Is<FileAccess>((a) => a == fileAccess)), Times.Once);
 
-            fileSystemMock.Verify(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
-                It.Is<FileAccess>((a) => a == fileAccess)), Times.Once);
+                Assert.Equal(wrappedStream, fileStreamReturned);
 
-            Assert.Equal(wrappedStream, fileStreamReturned);
+                fileStreamMock.Object.Dispose();
+            }
 
             Win32NativeMethods.CloseHandle(filePtr);
             new TxFileSystem().File.Delete(fileName);
@@ -231,24 +238,27 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             var fileName = UnitTestUtils.GetTempFileName(new TxFileSystem());
             var filePtr = Win32NativeMethods.CreateFile(fileName, fileAccess, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: ownsHandle);
-            var bufferSize = 512;
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: ownsHandle))
+            {
+                var bufferSize = 512;
 
-            var fileStreamMock = new Mock<FileStream>(MockBehavior.Loose, safeFileHandle, fileAccess, bufferSize);
-            var wrappedStream = new Mock<FileSystemStream>(fileStreamMock.Object, fileName, false).Object;
+                var fileStreamMock = new Mock<FileStream>(MockBehavior.Loose, safeFileHandle, fileAccess, bufferSize);
+                var wrappedStream = new Mock<FileSystemStream>(fileStreamMock.Object, fileName, false).Object;
 
-            fileSystemMock.Setup(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
-                It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize)))
-                .Returns(wrappedStream);
+                fileSystemMock.Setup(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
+                    It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize)))
+                    .Returns(wrappedStream);
 
-            var fileStreamReturned = txFileSystem.FileStream.New(safeFileHandle, fileAccess, bufferSize);
+                var fileStreamReturned = txFileSystem.FileStream.New(safeFileHandle, fileAccess, bufferSize);
 
-            fileSystemMock.Verify(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
-                It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize)), Times.Once);
+                fileSystemMock.Verify(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
+                    It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize)), Times.Once);
 
-            Assert.Equal(wrappedStream, fileStreamReturned);
+                Assert.Equal(wrappedStream, fileStreamReturned);
 
-            Win32NativeMethods.CloseHandle(filePtr);
+                fileStreamMock.Object.Dispose();
+            }
+
             new TxFileSystem().File.Delete(fileName);
         }
 
@@ -265,28 +275,31 @@ namespace EQXMedia.TxFileSystem.Tests.Operations.FileStreams
             var fileName = UnitTestUtils.GetTempFileName(new TxFileSystem());
             var filePtr = Win32NativeMethods.CreateFile(fileName, fileAccess, FileShare.ReadWrite, IntPtr.Zero,
                 FileMode.OpenOrCreate, FileAttributes.Normal, IntPtr.Zero);
-            var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: ownsHandle);
-            var bufferSize = 512;
-            var isAsync = false;
+            using (var safeFileHandle = new SafeFileHandle(filePtr, ownsHandle: ownsHandle))
+            {
+                var bufferSize = 512;
+                var isAsync = false;
 
-            var fileStreamMock = new Mock<FileStream>(MockBehavior.Loose, safeFileHandle, fileAccess,
-                bufferSize, isAsync);
-            var wrappedStream = new Mock<FileSystemStream>(fileStreamMock.Object, fileName, false).Object;
+                var fileStreamMock = new Mock<FileStream>(MockBehavior.Loose, safeFileHandle, fileAccess,
+                    bufferSize, isAsync);
+                var wrappedStream = new Mock<FileSystemStream>(fileStreamMock.Object, fileName, false).Object;
 
-            fileSystemMock.Setup(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
-                It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize),
-                It.Is<bool>((a) => a == isAsync)))
-                .Returns(wrappedStream);
+                fileSystemMock.Setup(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
+                    It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize),
+                    It.Is<bool>((a) => a == isAsync)))
+                    .Returns(wrappedStream);
 
-            var fileStreamReturned = txFileSystem.FileStream.New(safeFileHandle, fileAccess, bufferSize, isAsync);
+                var fileStreamReturned = txFileSystem.FileStream.New(safeFileHandle, fileAccess, bufferSize, isAsync);
 
-            fileSystemMock.Verify(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
-                It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize),
-                It.Is<bool>((a) => a == isAsync)), Times.Once);
+                fileSystemMock.Verify(f => f.FileStream.New(It.Is<SafeFileHandle>((p) => p == safeFileHandle),
+                    It.Is<FileAccess>((a) => a == fileAccess), It.Is<int>((s) => s == bufferSize),
+                    It.Is<bool>((a) => a == isAsync)), Times.Once);
 
-            Assert.Equal(wrappedStream, fileStreamReturned);
+                Assert.Equal(wrappedStream, fileStreamReturned);
 
-            Win32NativeMethods.CloseHandle(filePtr);
+                fileStreamMock.Object.Dispose();
+            }
+
             new TxFileSystem().File.Delete(fileName);
         }
     }
