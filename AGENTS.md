@@ -84,9 +84,9 @@ Follow SonarQube Cloud (`eqxmedia_EQXMedia.TxFileSystem`) and Roslyn analyzer ru
   1. Successful completion (`transactionScope.Complete()`).
   2. Rollback when an exception is thrown inside the `TransactionScope`.
 - **Code Coverage Guard Rail (Mandatory)**:
-  - Line coverage on `EQXMedia.TxFileSystem` **MUST remain strictly above 80% (`> 80%`) at all times** across every tested modern target framework (`net8.0`, `net9.0`, `net10.0`, `net11.0`), verified via `--collect:"XPlat Code Coverage"`.
-  - Every change that adds, modifies, or refactors production code must be accompanied by sufficient unit tests so overall line coverage stays strictly above 80%.
-  - Do **not** finalize, commit, or propose changes if line coverage is `<= 80%`; add the missing test coverage first.
+  - Line coverage on `EQXMedia.TxFileSystem` **MUST remain strictly above 80% (`> 80%`) at all times** for both **overall code** and **new/changed code** (including refactored or reordered methods counted as New Code by SonarQube Cloud's Quality Gate) across every tested modern target framework (`net8.0`, `net9.0`, `net10.0`, `net11.0`), verified via `--collect:"XPlat Code Coverage"`.
+  - Every change that adds, modifies, moves, or refactors production code must be accompanied by sufficient unit tests so both overall line coverage and line coverage on new/changed code stay strictly above 80%.
+  - Do **not** finalize, commit, or propose changes if either overall line coverage or new-code line coverage is `<= 80%`; add the missing test coverage first.
   - Never weaken the threshold, suppress coverage collection, or exclude production code from coverage solely to satisfy this rule.
 
 ## NuGet Packaging, Versioning & Open Source Conventions

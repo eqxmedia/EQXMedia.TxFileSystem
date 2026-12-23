@@ -673,6 +673,27 @@ namespace EQXMedia.TxFileSystem.Tests
 #if NET7_0_OR_GREATER
             Assert.Equal(mockFileSystem.Path.Exists("/tmp/dir"), txFileSystem.Path.Exists("/tmp/dir"));
 #endif
+#if NET9_0_OR_GREATER
+            Assert.Equal(
+                mockFileSystem.Path.Combine(SpanPathParts.AsSpan()),
+                txFileSystem.Path.Combine(SpanPathParts.AsSpan()));
+#endif
+            var samplePath = "/tmp/dir/file.txt".AsSpan();
+            Assert.Equal(
+                mockFileSystem.Path.GetDirectoryName(samplePath).ToString(),
+                txFileSystem.Path.GetDirectoryName(samplePath).ToString());
+            Assert.Equal(
+                mockFileSystem.Path.GetExtension(samplePath).ToString(),
+                txFileSystem.Path.GetExtension(samplePath).ToString());
+            Assert.Equal(
+                mockFileSystem.Path.GetFileName(samplePath).ToString(),
+                txFileSystem.Path.GetFileName(samplePath).ToString());
+            Assert.Equal(
+                mockFileSystem.Path.GetFileNameWithoutExtension(samplePath).ToString(),
+                txFileSystem.Path.GetFileNameWithoutExtension(samplePath).ToString());
+            Assert.Equal(
+                mockFileSystem.Path.GetPathRoot(samplePath).ToString(),
+                txFileSystem.Path.GetPathRoot(samplePath).ToString());
         }
 #endif
     }
