@@ -10,7 +10,7 @@
 
     <IsPackable>false</IsPackable>
 
-    <Version>4.0.1</Version>
+    <Version>4.0.2</Version>
     <Configurations>Debug;Release;Documentation</Configurations>
     <AssemblyName>EQXMedia.TxFileSystem.Tests</AssemblyName>
     <RootNamespace>EQXMedia.TxFileSystem.Tests</RootNamespace>
