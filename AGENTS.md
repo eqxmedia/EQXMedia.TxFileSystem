@@ -6,9 +6,9 @@ Guidelines, guard rails, and conventions for automated agents and contributors w
 
 - **Solution**: `TxFileSystem.slnx` (XML solution format; requires .NET 9.0.200+ / .NET 10+ SDK).
 - **Projects**:
-  - `src/TxFileSystem/` — Core library (`EQXMedia.TxFileSystem`), wrapping `System.IO.Abstractions.IFileSystem` with transactional journaling via `System.Transactions.TransactionScope`.
-  - `tests/TxFileSystem.Tests/` — xUnit test suite (`EQXMedia.TxFileSystem.Tests`, non-packable).
-  - `Documentation/` — Sandcastle Help File Builder (`.shfbproj`) projects for all 8 supported target frameworks (`net461`, `netstandard2.0`, `netstandard2.1`, `net5.0`, `net8.0`, `net9.0`, `net10.0`, `net11.0`), built only in the `Documentation` configuration.
+  - `src/TxFileSystem/`: Core library (`EQXMedia.TxFileSystem`), wrapping `System.IO.Abstractions.IFileSystem` with transactional journaling via `System.Transactions.TransactionScope`.
+  - `tests/TxFileSystem.Tests/`: xUnit test suite (`EQXMedia.TxFileSystem.Tests`, non-packable).
+  - `Documentation/`: Sandcastle Help File Builder (`.shfbproj`) projects for all 8 supported target frameworks (`net461`, `netstandard2.0`, `netstandard2.1`, `net5.0`, `net8.0`, `net9.0`, `net10.0`, `net11.0`), built only in the `Documentation` configuration.
 - **NuGet Configuration**: `nuget.config` configures `./packages` as the local package cache. Never manually edit files under `packages/`.
 
 ## Target Frameworks & Compatibility Guard Rails
@@ -61,7 +61,7 @@ Follow SonarQube Cloud (`eqxmedia_EQXMedia.TxFileSystem`) and Roslyn analyzer ru
   - **No silent errors or dead code (`S108`, `S1144`, `S1481`, `S1192`)**: Never leave empty `catch` blocks (either handle/log or centralize best-effort handling with an explanatory comment); remove unused private members/locals; extract repeated string literals into constants.
   - **Overloads & Roslyn hygiene (`S4136`, `IDE0065`, `CA1822`, `CA1829`, `CA1854`, `CA1866`)**: Keep method overloads grouped adjacently (including `#if NET*_OR_GREATER` overloads); place `using` directives outside `namespace`; mark non-instance helpers `static`; prefer `.Length`/`.Count` over LINQ `.Count()`, `TryGetValue` over `ContainsKey` + indexer, and `char` overloads for single-character `IndexOf`/`LastIndexOf`.
 - **Security & Hotspots**:
-  - **File paths & temp files (`S2083`, `S5445`)**: Avoid insecure temp-file creation (`Path.GetTempFileName()`) in new code—use `Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())` (only wrap `IPath.GetTempFileName()` where required by the `IPath` interface).
+  - **File paths & temp files (`S2083`, `S5445`)**: Avoid insecure temp-file creation (`Path.GetTempFileName()`) in new code. Use `Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())` instead (only wrap `IPath.GetTempFileName()` where required by the `IPath` interface).
   - **Secrets & credentials (`S2068`, `S1313`)**: Never hardcode tokens, credentials, or IP addresses in source, tests, or workflows.
 - **Tests**:
   - **Meaningful assertions (`S2699`)**: Every `[Fact]` / `[Theory]` must contain at least one explicit xUnit assertion.
@@ -99,7 +99,8 @@ Follow SonarQube Cloud (`eqxmedia_EQXMedia.TxFileSystem`) and Roslyn analyzer ru
   - Keep the version in sync across `src/TxFileSystem/TxFileSystem.csproj`, `tests/TxFileSystem.Tests/TxFileSystem.Tests.csproj`, `src/TxFileSystem/TxFileSystem.nuspec`, `src/TxFileSystem/TxFileSystem.Symbols.nuspec`, `README.md`, and `CHANGELOG.md`.
 - **Root Markdown Files**:
   - Follow Open Source uppercase naming for root repository files (`README.md`, `LICENSE`, `CHANGELOG.md`, `AGENTS.md`).
-  - Never use relative links or relative file/image references in `README.md`—always use absolute `https://` URLs, since `README.md` is embedded and rendered on NuGet.org as well as GitHub.
+  - Never use relative links or relative file/image references in `README.md`. Always use absolute `https://` URLs, since `README.md` is embedded and rendered on NuGet.org as well as GitHub.
+  - Never use Unicode long dashes (em-dashes or en-dashes) in documentation, comments, or release notes; write natural prose using standard keyboard punctuation.
   - Maintain `CHANGELOG.md` according to [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), keeping an `[Unreleased]` section at the top and comparison links at the bottom.
 
 ## Build, Test & Pack Verification

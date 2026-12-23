@@ -21,7 +21,7 @@ All other parts of the interfaces in System.IO.Abstractions are simply proxied t
 -------------
 
 ● Resolved all SonarQube Cloud maintainability and Roslyn analyzer issues across the library and test suite.
-● Expanded unit test coverage across modern .NET 8.0–11.0 APIs (>92% line coverage).
+● Expanded unit test coverage across modern .NET 8.0 through 11.0 APIs (>92% line coverage).
 ● Fixed a Win32 SafeFileHandle double-close race in unit tests and removed non-.pdb files from the symbols package (.snupkg).</releaseNotes>
     <copyright>© EQX Media B.V. All rights reserved.</copyright>
     <tags>TransactionScope File Directory FileStream Transaction NET dotnet IO</tags>

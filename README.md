@@ -2,9 +2,9 @@
 
 [![.NET (main)](https://github.com/eqxmedia/EQXMedia.TxFileSystem/actions/workflows/dotnet.yml/badge.svg?branch=main)](https://github.com/eqxmedia/EQXMedia.TxFileSystem/actions/workflows/dotnet.yml?query=branch%3Amain) [![.NET (dev)](https://github.com/eqxmedia/EQXMedia.TxFileSystem/actions/workflows/dotnet.yml/badge.svg?branch=dev)](https://github.com/eqxmedia/EQXMedia.TxFileSystem/actions/workflows/dotnet.yml?query=branch%3Adev) [![Quality Gate Status](https://sonarcloud.io/api/project_badges/measure?project=eqxmedia_EQXMedia.TxFileSystem&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=eqxmedia_EQXMedia.TxFileSystem) [![NuGet Version](https://img.shields.io/nuget/v/EQXMedia.TxFileSystem.svg)](https://www.nuget.org/packages/EQXMedia.TxFileSystem/) [![NuGet Downloads](https://img.shields.io/nuget/dt/EQXMedia.TxFileSystem.svg)](https://www.nuget.org/packages/EQXMedia.TxFileSystem/) [![License](https://img.shields.io/github/license/eqxmedia/EQXMedia.TxFileSystem.svg)](https://github.com/eqxmedia/EQXMedia.TxFileSystem/blob/main/LICENSE)
 
-**Bring ACID-style transactional rollback to the .NET file system—alongside your database and message queue operations.**
+**Bring ACID-style transactional rollback to the .NET file system alongside your database and message queue operations.**
 
-`EQXMedia.TxFileSystem` is a cross-platform transactional `IFileSystem` wrapper built on [`System.IO.Abstractions`](https://github.com/TestableIO/System.IO.Abstractions) and `System.Transactions.TransactionScope`. Whenever an operation fails inside a `TransactionScope`, `TxFileSystem` automatically rolls back every file, directory, and file stream modification—restoring original contents, attributes, permissions, and timestamps.
+`EQXMedia.TxFileSystem` is a cross-platform transactional `IFileSystem` wrapper built on [`System.IO.Abstractions`](https://github.com/TestableIO/System.IO.Abstractions) and `System.Transactions.TransactionScope`. Whenever an operation fails inside a `TransactionScope`, `TxFileSystem` automatically rolls back every file, directory, and file stream modification, restoring original contents, attributes, permissions, and timestamps.
 
 ---
 
@@ -16,7 +16,7 @@ In real-world .NET applications, business workflows rarely touch only a single r
 2. **Persist records in a relational database** (SQL Server, PostgreSQL, SQLite, Entity Framework Core, Dapper), and
 3. **Consume or publish messages** (queue workers, transactional outbox tables, MSMQ, Service Bus / MassTransit / NServiceBus pipelines).
 
-Databases and transactional queues roll back automatically on failure—**the standard file system does not**. Without transactional file operations, a failed database commit or crashed message handler leaves behind:
+Databases and transactional queues roll back automatically on failure, **whereas the standard file system does not**. Without transactional file operations, a failed database commit or crashed message handler leaves behind:
 
 - **Orphaned files** on disk with no matching database record,
 - **Half-written or partially migrated directories** that break subsequent retries,
@@ -30,9 +30,9 @@ Databases and transactional queues roll back automatically on failure—**the st
 | **Unified `TransactionScope` Enlistment** | Enlists directly in `System.Transactions.Transaction.Current` so file, directory, stream, database, and transactional queue operations commit or roll back together as one atomic unit of work. |
 | **Cross-Platform (No Windows TxF Required)** | Works on **Windows, Linux, and macOS** without relying on deprecated Windows-only NTFS Transactional File System (TxF) or OS-specific drivers. |
 | **Full Data & Metadata Fidelity on Rollback** | Restores original file/directory contents, `FileAttributes`, Windows ACLs (`FileSecurity` / `DirectorySecurity`), Linux/macOS `UnixFileMode` (`.NET 7.0+`), and UTC timestamps. |
-| **Drop-In `IFileSystem` Abstraction** | Implements `System.IO.Abstractions.IFileSystem`. Swap it into any codebase using `IFileSystem` and unit test transactional rollbacks in memory with `MockFileSystem`—no disk I/O required. |
+| **Drop-In `IFileSystem` Abstraction** | Implements `System.IO.Abstractions.IFileSystem`. Swap it into any codebase using `IFileSystem` and unit test transactional rollbacks in memory with `MockFileSystem`, with no disk I/O required. |
 | **Zero Overhead Outside Transactions** | Instantiated outside a `TransactionScope`, `TxFileSystem` acts as a transparent pass-through proxy to the wrapped `IFileSystem`. |
-| **Broad .NET Compatibility** | Ships multi-targeted binaries for `.NET Framework 4.6.1`, `.NET Standard 2.0/2.1`, `.NET 5.0`, and `.NET 8.0`–`.NET 11.0`, verified on Windows and Linux with **>90% line coverage**. |
+| **Broad .NET Compatibility** | Ships multi-targeted binaries for `.NET Framework 4.6.1`, `.NET Standard 2.0/2.1`, `.NET 5.0`, and `.NET 8.0` through `.NET 11.0`, verified on Windows and Linux with **>90% line coverage**. |
 
 ---
 
@@ -97,7 +97,7 @@ catch (InvalidOperationException)
 
 ### 1. Database + File System in One Atomic Transaction
 
-A common pain point in document management, e-commerce, and ERP systems is keeping file storage and relational database rows in sync. With `TxFileSystem`, if the database commit fails (constraint violation, deadlock, timeout), the file written to disk is automatically removed—and if a file write fails, the database transaction rolls back too.
+A common pain point in document management, e-commerce, and ERP systems is keeping file storage and relational database rows in sync. With `TxFileSystem`, if the database commit fails (constraint violation, deadlock, timeout), the file written to disk is automatically removed, and if a file write fails, the database transaction rolls back too.
 
 ```csharp
 using System;
@@ -231,7 +231,7 @@ public sealed class ExportOrderMessageHandler
 
 ### 3. Atomic Multi-File Deployment / Configuration Update with Metadata Restoration
 
-When updating multiple files in place—such as rotating configuration bundles, applying patches, or swapping assets—a failure on file #3 shouldn't leave files #1 and #2 overwritten. `TxFileSystem` restores every overwritten file's original contents, read-only/hidden attributes, ACLs / Unix permissions, and UTC timestamps.
+When updating multiple files in place (such as rotating configuration bundles, applying patches, or swapping assets), a failure on file #3 shouldn't leave files #1 and #2 overwritten. `TxFileSystem` restores every overwritten file's original contents, read-only/hidden attributes, ACLs / Unix permissions, and UTC timestamps.
 
 ```csharp
 using System;
@@ -279,7 +279,7 @@ public static class ConfigBundleUpdater
 
 ### 4. Transactional `FileStream` Operations
 
-`TxFileStream` also participates in the ambient `TransactionScope`. Writes made through `txFileSystem.FileStream.New(...)` or `Create(...)` are automatically reverted on rollback—even if the stream was flushed and closed before the exception occurred.
+`TxFileStream` also participates in the ambient `TransactionScope`. Writes made through `txFileSystem.FileStream.New(...)` or `Create(...)` are automatically reverted on rollback, even if the stream was flushed and closed before the exception occurred.
 
 ```csharp
 using System;
@@ -372,7 +372,7 @@ public sealed class DocumentServiceTests
 | **`TxFile`** | `Create`, `CreateText`, `Copy`, `Delete`, `Move`, `Replace`, `WriteAllText` / `Async`, `WriteAllLines` / `Async`, `WriteAllBytes` / `Async`, `AppendAllText` / `Async`, `AppendAllLines` / `Async`, `AppendAllBytes` / `Async`, `AppendText`, `Open`, `OpenWrite`, `SetAttributes`, `SetCreationTime` / `Utc`, `SetLastAccessTime` / `Utc`, `SetLastWriteTime` / `Utc`, `SetAccessControl` (Windows), `Encrypt` / `Decrypt` (Windows), `SetUnixFileMode` (Linux/macOS `.NET 7.0+`), `CreateSymbolicLink` (`.NET 6.0+`), `CreateHardLink` (`.NET 11.0+`) | `Exists`, `ReadAll*`, `ReadLines*`, `OpenRead`, `OpenText`, `GetAttributes`, `Get*Time*`, `GetAccessControl`, `GetUnixFileMode`, `ResolveLinkTarget` |
 | **`TxDirectory`** | `CreateDirectory`, `CreateTempSubdirectory` (`.NET 7.0+`), `Delete` (recursive & non-recursive), `Move`, `SetCurrentDirectory`, `SetCreationTime` / `Utc`, `SetLastAccessTime` / `Utc`, `SetLastWriteTime` / `Utc`, `SetAccessControl` (Windows), `CreateSymbolicLink` (`.NET 6.0+`) | `Exists`, `GetFiles`, `GetDirectories`, `GetFileSystemEntries`, `Enumerate*`, `GetCurrentDirectory`, `GetDirectoryRoot`, `GetLogicalDrives`, `GetParent`, `Get*Time*`, `GetAccessControl`, `ResolveLinkTarget` |
 | **`TxFileStream`** | `Create` / `New` (path and `SafeFileHandle` overloads) | `Wrap` |
-| **Other `IFileSystem` Members** | — | `TxPath`, `TxFileInfo`, `TxDirectoryInfo`, `TxDriveInfo`, `TxFileSystemWatcher`, `TxFileVersionInfo`, `RandomAccess` |
+| **Other `IFileSystem` Members** | None | `TxPath`, `TxFileInfo`, `TxDirectoryInfo`, `TxDriveInfo`, `TxFileSystemWatcher`, `TxFileVersionInfo`, `RandomAccess` |
 
 ---
 
@@ -403,7 +403,7 @@ public sealed class DocumentServiceTests
 Unit tests in `TxFileSystem.Tests` follow the [Microsoft .NET Unit Testing Best Practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices) using **xUnit**, **Moq**, and **System.IO.Abstractions.TestingHelpers**:
 
 - All tests for a production class are grouped into a single `[ClassTested]Tests` class (e.g., `TxFileTests`, `CreateOperationTests`, `TxJournalTests`) mirroring `src/TxFileSystem/` under `tests/TxFileSystem.Tests/`.
-- Platform-specific tests use `[WindowsOnlyFact]` (Windows ACLs, EFS, Win32 handles) and `[LinuxOnlyFact]` (`UnixFileMode`), and GitHub Actions validates the suite on both `windows-latest` and `ubuntu-latest` across `.NET 8.0`–`.NET 11.0` on every pull request and push.
+- Platform-specific tests use `[WindowsOnlyFact]` (Windows ACLs, EFS, Win32 handles) and `[LinuxOnlyFact]` (`UnixFileMode`), and GitHub Actions validates the suite on both `windows-latest` and `ubuntu-latest` across `.NET 8.0` through `.NET 11.0` on every pull request and push.
 - The test suite enforces **>80% line coverage** (currently **>92%**) on both overall code and new code.
 
 Run tests with code coverage locally:
