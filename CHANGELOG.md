@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.1] - 2026-12-23
+
+### Changed
+
+- Resolved SonarQube Cloud maintainability and Roslyn analyzer issues across `src/TxFileSystem`, `tests/TxFileSystem.Tests`, and `.editorconfig`.
+- Expanded unit test coverage for modern `.NET 8.0`–`.NET 11.0` `TxFile`, `TxPath`, `TxFileSystem`, `TxFileSystemWatcher`, `AppendAllBytesOperation`, `CreateHardLinkOperation`, and `GetFileSystemEntriesOperation` overloads (>92% line coverage).
+- Added SonarQube static analysis rules and mandatory >80% overall and new-code line coverage guard rails to `AGENTS.md`.
+
+### Fixed
+
+- Removed non-`.pdb` entries from `TxFileSystem.Symbols.nuspec` so `.snupkg` symbols packages pass NuGet.org validation.
+- Fixed a Win32 `SafeFileHandle` double-close race in `CreateFromSafeFileHandleOperationTests`.
+
 ## [4.0.0] - 2026-12-23
 
 ### Added
@@ -135,7 +148,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Plain proxy functionality for all remaining `System.IO.Abstractions` interfaces.
 - Unit test suite with 100% code coverage.
 
-[Unreleased]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.0...HEAD
+[Unreleased]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.1...HEAD
+[4.0.1]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v3.0.0...v4.0.0
 [3.0.0]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v3.0.0-beta1...v3.0.0
 [3.0.0-beta1]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v2.1.1...v3.0.0-beta1

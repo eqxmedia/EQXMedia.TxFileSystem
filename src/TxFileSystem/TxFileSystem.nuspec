@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
   <metadata>
     <id>EQXMedia.TxFileSystem</id>
-    <version>4.0.0</version>
+    <version>4.0.1</version>
     <authors>Jarno Kamminga</authors>
     <requireLicenseAcceptance>true</requireLicenseAcceptance>
     <license type="file">LICENSE</license>
@@ -17,22 +17,12 @@ Use this filesystem wrapper in combination with System.Transactions.TransactionS
 ● FileStreams.
 
 All other parts of the interfaces in System.IO.Abstractions are simply proxied to the true file system being wrapped.</description>
-    <releaseNotes>Version 4.0.0
+    <releaseNotes>Version 4.0.1
 -------------
 
-● Added support for .NET 8.0, .NET 9.0, .NET 10.0, and .NET 11.0.
-● Added transactional CreateSymbolicLink operations for TxDirectory and TxFile (.NET 6.0+).
-● Supports System.IO.Abstractions 23.1.1 (netstandard2.0, netstandard2.1, .NET 8.0–11.0) and 19.2.91 (.NET Framework 4.6.1, .NET 5.0).
-● Migrated solution to the .slnx format and moved NuGet metadata to .nuspec / .Symbols.nuspec manifests.
-● Supports multiple framework versions:
-  ○ .NET Standard 2.0,
-  ○ .NET Standard 2.1,
-  ○ .NET 5.0,
-  ○ .NET 8.0,
-  ○ .NET 9.0,
-  ○ .NET 10.0,
-  ○ .NET 11.0,
-  ○ .NET Framework 4.6.1.</releaseNotes>
+● Resolved all SonarQube Cloud maintainability and Roslyn analyzer issues across the library and test suite.
+● Expanded unit test coverage across modern .NET 8.0–11.0 APIs (>92% line coverage).
+● Fixed a Win32 SafeFileHandle double-close race in unit tests and removed non-.pdb files from the symbols package (.snupkg).</releaseNotes>
     <copyright>© EQX Media B.V. All rights reserved.</copyright>
     <tags>TransactionScope File Directory FileStream Transaction NET dotnet IO</tags>
     <repository type="git" url="https://github.com/eqxmedianl/EQXMedia.TxFileSystem.git" />

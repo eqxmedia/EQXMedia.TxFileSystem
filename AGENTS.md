@@ -99,6 +99,7 @@ Follow SonarQube Cloud (`eqxmedia_EQXMedia.TxFileSystem`) and Roslyn analyzer ru
   - Keep the version in sync across `src/TxFileSystem/TxFileSystem.csproj`, `tests/TxFileSystem.Tests/TxFileSystem.Tests.csproj`, `src/TxFileSystem/TxFileSystem.nuspec`, `src/TxFileSystem/TxFileSystem.Symbols.nuspec`, `README.md`, and `CHANGELOG.md`.
 - **Root Markdown Files**:
   - Follow Open Source uppercase naming for root repository files (`README.md`, `LICENSE`, `CHANGELOG.md`, `AGENTS.md`).
+  - Never use relative links or relative file/image references in `README.md`—always use absolute `https://` URLs, since `README.md` is embedded and rendered on NuGet.org as well as GitHub.
   - Maintain `CHANGELOG.md` according to [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.html), keeping an `[Unreleased]` section at the top and comparison links at the bottom.
 
 ## Build, Test & Pack Verification
