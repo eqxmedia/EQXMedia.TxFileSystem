@@ -625,5 +625,55 @@ namespace EQXMedia.TxFileSystem.Tests
             Assert.Equal(charsWrittenOne, charsWrittenTwo);
         }
 #endif
+
+#if NET5_0_OR_GREATER
+        private static readonly string[] JoinPathParts = new[] { "a", "b", "c" };
+        private static readonly string[] SpanPathParts = new[] { "a", "b" };
+
+        [Fact]
+        public void TxPath_ModernJoinAndSeparatorMethods_DelegateToUnderlyingPath()
+        {
+            var mockFileSystem = new MockFileSystem();
+            var txFileSystem = new TxFileSystem(mockFileSystem);
+            txFileSystem.Directory.CreateDirectory("/tmp/dir");
+
+            Assert.Equal(mockFileSystem.Path.Join("a", "b"), txFileSystem.Path.Join("a", "b"));
+            Assert.Equal(mockFileSystem.Path.Join("a", "b", "c"), txFileSystem.Path.Join("a", "b", "c"));
+            Assert.Equal(mockFileSystem.Path.Join("a", "b", "c", "d"), txFileSystem.Path.Join("a", "b", "c", "d"));
+            Assert.Equal(mockFileSystem.Path.Join(JoinPathParts), txFileSystem.Path.Join(JoinPathParts));
+            Assert.Equal(
+                mockFileSystem.Path.Join("a".AsSpan(), "b".AsSpan(), "c".AsSpan(), "d".AsSpan()),
+                txFileSystem.Path.Join("a".AsSpan(), "b".AsSpan(), "c".AsSpan(), "d".AsSpan()));
+#if NET9_0_OR_GREATER
+            Assert.Equal(
+                mockFileSystem.Path.Join(SpanPathParts.AsSpan()),
+                txFileSystem.Path.Join(SpanPathParts.AsSpan()));
+#endif
+            Assert.Equal(
+                mockFileSystem.Path.HasExtension("file.txt".AsSpan()),
+                txFileSystem.Path.HasExtension("file.txt".AsSpan()));
+            Assert.Equal(
+                mockFileSystem.Path.IsPathFullyQualified("/tmp/dir".AsSpan()),
+                txFileSystem.Path.IsPathFullyQualified("/tmp/dir".AsSpan()));
+            Assert.Equal(
+                mockFileSystem.Path.IsPathRooted("/tmp/dir".AsSpan()),
+                txFileSystem.Path.IsPathRooted("/tmp/dir".AsSpan()));
+            Assert.Equal(
+                mockFileSystem.Path.EndsInDirectorySeparator("/tmp/dir/"),
+                txFileSystem.Path.EndsInDirectorySeparator("/tmp/dir/"));
+            Assert.Equal(
+                mockFileSystem.Path.EndsInDirectorySeparator("/tmp/dir/".AsSpan()),
+                txFileSystem.Path.EndsInDirectorySeparator("/tmp/dir/".AsSpan()));
+            Assert.Equal(
+                mockFileSystem.Path.TrimEndingDirectorySeparator("/tmp/dir/"),
+                txFileSystem.Path.TrimEndingDirectorySeparator("/tmp/dir/"));
+            Assert.Equal(
+                mockFileSystem.Path.TrimEndingDirectorySeparator("/tmp/dir/".AsSpan()).ToString(),
+                txFileSystem.Path.TrimEndingDirectorySeparator("/tmp/dir/".AsSpan()).ToString());
+#if NET7_0_OR_GREATER
+            Assert.Equal(mockFileSystem.Path.Exists("/tmp/dir"), txFileSystem.Path.Exists("/tmp/dir"));
+#endif
+        }
+#endif
     }
 }

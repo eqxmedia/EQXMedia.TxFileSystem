@@ -48,6 +48,29 @@ Guidelines, guard rails, and conventions for automated agents and contributors w
   - Honor `dotnet_code_quality.enable_platform_analyzer_on_pre_net5_target=true` in `.editorconfig` and guard `[SupportedOSPlatform("windows")]` attributes with `#if SUPPORTED_OS_PLATFORM`.
 - `GenerateDocumentationFile` is enabled for all target frameworks. Every `public` type and member must have XML documentation comments (use `<inheritdoc cref="..." />` and `<include file="../../Documentation/XmlDoc/TxFileSystem.XmlDoc.Extensions.xml" ... />` consistent with sibling members).
 
+## C# Static Analysis (SonarQube)
+
+Follow SonarQube Cloud (`eqxmedia_EQXMedia.TxFileSystem`) and Roslyn analyzer rules when authoring or refactoring code:
+
+- **Must-Not-Break (Reliability, Nullability, `IDisposable`, Async)**:
+  - **Null & logic safety (`S2259`, `S2583`, `S2589`)**: Guard nullable parameters and return values before dereferencing; avoid tautological or unreachable branches.
+  - **Resource disposal (`S2930`, `S2931`)**: Dispose `IDisposable` resources (`Stream`, `SafeFileHandle`, `TransactionScope`, etc.) deterministically using classic `using (...) { ... }` blocks (for `net461`/`netstandard2.0` compatibility).
+  - **Async & constructors (`S3168`, `S4462`, `S1699`)**: Never write `async void` methods; avoid `.Wait()`/`.Result` in library code; avoid invoking virtual methods from constructors unless intentionally designed as part of the operation backup lifecycle.
+- **Maintainability (Complexity, Duplication, Dead Code, Design)**:
+  - **Keep methods small and flat (`S3776`, `S107`, `S1066`)**: Keep cognitive complexity ≤ 15 by extracting focused private helpers; keep constructors/methods ≤ 7 parameters; merge collapsible nested `if` statements.
+  - **No silent errors or dead code (`S108`, `S1144`, `S1481`, `S1192`)**: Never leave empty `catch` blocks (either handle/log or centralize best-effort handling with an explanatory comment); remove unused private members/locals; extract repeated string literals into constants.
+  - **Overloads & Roslyn hygiene (`S4136`, `IDE0065`, `CA1822`, `CA1829`, `CA1854`, `CA1866`)**: Keep method overloads grouped adjacently (including `#if NET*_OR_GREATER` overloads); place `using` directives outside `namespace`; mark non-instance helpers `static`; prefer `.Length`/`.Count` over LINQ `.Count()`, `TryGetValue` over `ContainsKey` + indexer, and `char` overloads for single-character `IndexOf`/`LastIndexOf`.
+- **Security & Hotspots**:
+  - **File paths & temp files (`S2083`, `S5445`)**: Avoid insecure temp-file creation (`Path.GetTempFileName()`) in new code—use `Path.Combine(Path.GetTempPath(), Path.GetRandomFileName())` (only wrap `IPath.GetTempFileName()` where required by the `IPath` interface).
+  - **Secrets & credentials (`S2068`, `S1313`)**: Never hardcode tokens, credentials, or IP addresses in source, tests, or workflows.
+- **Tests**:
+  - **Meaningful assertions (`S2699`)**: Every `[Fact]` / `[Theory]` must contain at least one explicit xUnit assertion.
+  - **Clean test code (`CA1825`, `CA1861`, `CA1829`, `CA1416`)**: Use `Array.Empty<T>()` for empty arrays, hoist constant array arguments into `private static readonly` fields, use `.Length` on arrays, and guard platform-specific test APIs with `[WindowsOnlyFact]` / `[LinuxOnlyFact]` and `[SupportedOSPlatform("windows")]` (`#if SUPPORTED_OS_PLATFORM`).
+- **Suppression Policy**:
+  - Always prefer fixing the root cause over suppressing a warning.
+  - Do **not** add `#pragma warning disable Sxxxx` (or Roslyn `CAxxxx`/`CSxxxx`) or `[SuppressMessage]` unless strictly unavoidable (e.g., implementing required `[Obsolete]` `IFileSystem` interface members `S1133`/`CS0618`, legacy serialization constructors `SYSLIB0051`, or cross-TFM Win32 `DllImport` `SYSLIB1054`).
+  - When a suppression is unavoidable, keep it tightly scoped to the exact member/lines and document a one-line reason in the PR/commit message (and in `Justification` when using `[SuppressMessage]`).
+
 ## Testing Conventions
 
 - Follow the official [Microsoft .NET Unit Testing Best Practices](https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices):
@@ -60,7 +83,11 @@ Guidelines, guard rails, and conventions for automated agents and contributors w
 - Every new transactional operation must include unit tests covering both:
   1. Successful completion (`transactionScope.Complete()`).
   2. Rollback when an exception is thrown inside the `TransactionScope`.
-- Maintain **>80% line coverage** on `EQXMedia.TxFileSystem` (verified via `--collect:"XPlat Code Coverage"`).
+- **Code Coverage Guard Rail (Mandatory)**:
+  - Line coverage on `EQXMedia.TxFileSystem` **MUST remain strictly above 80% (`> 80%`) at all times** across every tested modern target framework (`net8.0`, `net9.0`, `net10.0`, `net11.0`), verified via `--collect:"XPlat Code Coverage"`.
+  - Every change that adds, modifies, or refactors production code must be accompanied by sufficient unit tests so overall line coverage stays strictly above 80%.
+  - Do **not** finalize, commit, or propose changes if line coverage is `<= 80%`; add the missing test coverage first.
+  - Never weaken the threshold, suppress coverage collection, or exclude production code from coverage solely to satisfy this rule.
 
 ## NuGet Packaging, Versioning & Open Source Conventions
 
@@ -89,9 +116,22 @@ dotnet format tests\TxFileSystem.Tests\TxFileSystem.Tests.csproj --no-restore --
 # Build library across all target frameworks in Release mode
 dotnet build src\TxFileSystem\TxFileSystem.csproj -c Release --no-restore
 
-# Run tests and collect coverage across supported modern runtimes (>80% line coverage required)
+# Run tests, collect coverage, and enforce >80% line coverage across supported modern runtimes
 foreach ($tfm in @("net8.0", "net9.0", "net10.0", "net11.0")) {
-    dotnet test tests\TxFileSystem.Tests\TxFileSystem.Tests.csproj --no-restore -f $tfm --collect:"XPlat Code Coverage"
+    $resultsDir = "tests\TxFileSystem.Tests\TestResults\$tfm"
+    if (Test-Path $resultsDir) { Remove-Item $resultsDir -Recurse -Force }
+
+    dotnet test tests\TxFileSystem.Tests\TxFileSystem.Tests.csproj --no-restore -f $tfm --results-directory $resultsDir --collect:"XPlat Code Coverage"
+    if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+    $covFile = Get-ChildItem -Path $resultsDir -Filter "coverage.cobertura.xml" -Recurse | Select-Object -First 1
+    [xml]$cov = Get-Content $covFile.FullName
+    $pkg = $cov.coverage.packages.package | Where-Object { $_.name -eq "EQXMedia.TxFileSystem" }
+    $lineRate = [double]$pkg.'line-rate' * 100
+    Write-Host ("{0} line coverage: {1:F2}%" -f $tfm, $lineRate)
+    if ($lineRate -le 80.0) {
+        throw "Line coverage for $tfm ($($lineRate.ToString('F2'))%) is not above the required 80% threshold."
+    }
 }
 
 # Verify both NuGet manifests pack cleanly
