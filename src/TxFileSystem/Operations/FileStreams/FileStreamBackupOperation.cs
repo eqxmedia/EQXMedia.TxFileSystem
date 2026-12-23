@@ -56,7 +56,11 @@ namespace EQXMedia.TxFileSystem.Operations.Files
 
                 if (_path != null)
                 {
-                    var backupDirectory = _fileStream.TxFileSystem.FileSystem.FileInfo.New(_path).DirectoryName + _fileStream.TxFileSystem.FileSystem.Path.DirectorySeparatorChar;
+                    var directoryName = _fileStream.TxFileSystem.FileSystem.FileInfo.New(_path).DirectoryName;
+                    var separator = _fileStream.TxFileSystem.FileSystem.Path.DirectorySeparatorChar;
+                    var backupDirectory = directoryName.EndsWith(separator.ToString(), StringComparison.Ordinal)
+                        ? directoryName
+                        : directoryName + separator;
                     _backupPath = backupDirectory + "temp_" + _tempFileUuid + "_" + _fileStream.TxFileSystem.FileSystem.FileInfo.New(_path).Name;
                 }
                 else

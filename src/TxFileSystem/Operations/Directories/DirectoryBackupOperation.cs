@@ -34,7 +34,10 @@ namespace EQXMedia.TxFileSystem.Operations.Directories
                     return null;
                 }
 
-                var parentDirectory = parent.FullName + _directory.FileSystem.Path.DirectorySeparatorChar;
+                var separator = _directory.FileSystem.Path.DirectorySeparatorChar;
+                var parentDirectory = parent.FullName.EndsWith(separator.ToString(), StringComparison.Ordinal)
+                    ? parent.FullName
+                    : parent.FullName + separator;
                 var backupDir = parentDirectory + "tempdir_" + _tempFileUuid + "_" + _directory.FileSystem
                     .FileInfo.New(Path).Name;
 
