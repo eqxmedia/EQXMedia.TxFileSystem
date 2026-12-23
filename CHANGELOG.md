@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.2] - 2026-12-23
+
+### Changed
+
+- Expanded NuGet package tags in `TxFileSystem.nuspec` and `TxFileSystem.Symbols.nuspec` for improved search discoverability on NuGet.org.
+
 ## [4.0.1] - 2026-12-23
 
 ### Changed
@@ -148,7 +154,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Plain proxy functionality for all remaining `System.IO.Abstractions` interfaces.
 - Unit test suite with 100% code coverage.
 
-[Unreleased]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.1...HEAD
+[Unreleased]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.2...HEAD
+[4.0.2]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.1...v4.0.2
 [4.0.1]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v4.0.0...v4.0.1
 [4.0.0]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v3.0.0...v4.0.0
 [3.0.0]: https://github.com/eqxmedia/EQXMedia.TxFileSystem/compare/v3.0.0-beta1...v3.0.0

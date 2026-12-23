@@ -40,17 +40,17 @@ Databases and transactional queues roll back automatically on failure, **whereas
 
 ### .NET CLI
 ```bash
-dotnet add package EQXMedia.TxFileSystem --version 4.0.1
+dotnet add package EQXMedia.TxFileSystem --version 4.0.2
 ```
 
 ### PackageReference
 ```xml
-<PackageReference Include="EQXMedia.TxFileSystem" Version="4.0.1" />
+<PackageReference Include="EQXMedia.TxFileSystem" Version="4.0.2" />
 ```
 
 ### Package Manager Console
 ```powershell
-Install-Package EQXMedia.TxFileSystem -Version 4.0.1
+Install-Package EQXMedia.TxFileSystem -Version 4.0.2
 ```
 
 ---
